@@ -20,7 +20,7 @@ Then visit http://localhost:8000.
 index.html              Page markup, SEO meta tags, structured data
 css/style.css           Design tokens, components, motion system
 js/main.js              Intro, scroll reveals, nav, FAQ, forms
-assets/logo/            B + S monogram (SVG cream/red), favicons
+assets/logo/            B · P · S mark (SVG cream/red): two people's knowledge joined in one form; favicons
 assets/img/             Photos and project covers (WebP)
 vendor/                 Bootstrap, Bootstrap Icons, GSAP (local copies, no CDN)
 robots.txt, sitemap.xml SEO files
@@ -44,7 +44,7 @@ Motion: easing `cubic-bezier(0.22, 1, 0.36, 1)`, hovers 200 ms, reveals 700 ms, 
 
 ## Animation
 
-- **Intro (signature moment, ~4.4 s):** the B + S logo draws itself alone in the centre → fills cream → the tagline "A Collaborative Project Initiative" is handwritten in gold at the bottom of the screen → the logo flies into the navbar while the maroon curtain lifts → the hero text rises line by line.
+- **Intro (signature moment, ~4.4 s):** the B · P · S logo draws itself alone in the centre → fills cream → the tagline "A Collaborative Project Initiative" is handwritten in gold at the bottom of the screen → the logo flies into the navbar while the maroon curtain lifts → the hero text rises line by line.
 - Plays **on every page load**, can be skipped (button, click or any key), and is **skipped entirely** for visitors with "reduce motion" turned on.
 - The page loads behind the intro, so search engines and speed scores are unaffected.
 - Elsewhere: scroll reveals, sliding nav indicator, scroll progress bar, frosted navbar, hero device tilt, magnetic buttons, card hover lifts, project "View" chip, floating form labels, animated FAQ, back-to-top button.
