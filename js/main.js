@@ -282,6 +282,96 @@
     drift();
   }
 
+  /* ---------- Selected work: panel widen, filters, cursor bubble ---------- */
+  function initProjects() {
+    var section = document.getElementById('projects');
+    var grid = document.getElementById('projectsGrid');
+    var tabs = document.getElementById('filterTabs');
+    if (!section || !grid || !tabs) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.project'));
+    var pill = tabs.querySelector('.filter-pill');
+    var countEl = document.getElementById('projectsCount');
+
+    // Cream panel starts inset with rounded corners and widens to full width as it scrolls in
+    if (!reduceMotion) {
+      var ticking = false;
+      var panel = function () {
+        var r = section.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var p = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.65)));
+        var maxInset = window.innerWidth < 768 ? 14 : 48;
+        section.style.setProperty('--pi', ((1 - p) * maxInset).toFixed(1) + 'px');
+        section.style.setProperty('--pr', ((1 - p) * 44).toFixed(1) + 'px');
+        ticking = false;
+      };
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(panel); } }, { passive: true });
+      window.addEventListener('resize', panel);
+      panel();
+    }
+
+    // Sliding pill behind the active filter
+    function movePill(btn) {
+      pill.style.width = btn.offsetWidth + 'px';
+      pill.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
+    }
+    var active = tabs.querySelector('.is-active');
+    movePill(active);
+    window.addEventListener('resize', function () { movePill(tabs.querySelector('.is-active')); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { movePill(tabs.querySelector('.is-active')); });
+
+    function setCount(n) {
+      countEl.textContent = (n < 10 ? '0' : '') + n;
+      countEl.classList.remove('bump'); void countEl.offsetWidth; countEl.classList.add('bump');
+    }
+
+    var busy = null;
+    function applyFilter(filter) {
+      var show = cards.filter(function (c) { return filter === 'all' || c.dataset.category.split(' ').indexOf(filter) !== -1; });
+      var leaving = cards.filter(function (c) { return !c.hidden && show.indexOf(c) === -1; });
+      clearTimeout(busy);
+      leaving.forEach(function (c) { c.classList.add('is-leaving'); });
+      busy = setTimeout(function () {
+        leaving.forEach(function (c) { c.hidden = true; c.classList.remove('is-leaving'); });
+        grid.classList.toggle('is-filtered', filter !== 'all');
+        show.forEach(function (c, i) {
+          c.classList.add('is-visible');
+          if (c.hidden) {
+            c.hidden = false;
+            c.classList.add('is-entering');
+            c.style.transitionDelay = (i * 70) + 'ms';
+            requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.remove('is-entering'); }); });
+            setTimeout(function () { c.style.transitionDelay = ''; }, 600);
+          }
+        });
+        setCount(show.length);
+      }, reduceMotion ? 0 : 280);
+    }
+
+    tabs.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-filter]');
+      if (!btn || btn.classList.contains('is-active')) return;
+      tabs.querySelectorAll('button[data-filter]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      movePill(btn);
+      btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+      applyFilter(btn.dataset.filter);
+    });
+
+    // Gold "View" bubble follows the cursor over each cover (desktop)
+    if (finePointer) {
+      grid.querySelectorAll('.project-cover').forEach(function (cover) {
+        cover.addEventListener('mousemove', function (e) {
+          var r = cover.getBoundingClientRect();
+          cover.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          cover.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+  }
+
   /* ---------- Forms ---------- */
   function setFieldValidity(form) {
     var ok = true;
@@ -386,6 +476,7 @@
   initFaq();
   initPointerEffects();
   initPortraits();
+  initProjects();
   initContactForm();
   initSubscribe();
   runIntro();

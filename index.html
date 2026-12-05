@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,400;0,500;0,600;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
   <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/style.css?v=6" rel="stylesheet">
+  <link href="css/style.css?v=8" rel="stylesheet">
 
   <!-- Decide before first paint whether the intro plays (on every load, except with reduced motion) -->
   <script>
@@ -249,57 +249,93 @@
   </section>
 
   <!-- ============ PROJECTS ============ -->
-  <section class="section section-cream" id="projects">
+  <section class="section section-cream projects-section" id="projects">
     <div class="container">
-      <p class="eyebrow eyebrow-red" data-reveal>Selected work</p>
-      <h2 class="section-title" data-reveal>My projects</h2>
-      <p class="section-sub" data-reveal>A mix of UX analysis and UI design across food, coffee, beauty and retail.</p>
+      <div class="projects-head">
+        <div class="projects-intro">
+          <p class="eyebrow eyebrow-red eyebrow-line" data-reveal>Selected work</p>
+          <h2 class="section-title split-title" data-reveal="lines">
+            <span class="ln"><span>Ideas I’ve turned</span></span>
+            <span class="ln"><span>into <em class="accent-red">experiences.</em></span></span>
+          </h2>
+          <p class="section-sub" data-reveal>A mix of UX analysis and UI design across food, coffee, beauty and retail.</p>
+        </div>
+        <div class="projects-tools" data-reveal>
+          <div class="filter-tabs" id="filterTabs" aria-label="Filter projects">
+            <span class="filter-pill" aria-hidden="true"></span>
+            <button type="button" class="is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="ux" aria-pressed="false">UX research</button>
+            <button type="button" data-filter="ui" aria-pressed="false">UI design</button>
+            <button type="button" data-filter="ecommerce" aria-pressed="false">E-commerce</button>
+          </div>
+          <p class="projects-count" aria-live="polite"><span id="projectsCount">04</span> projects</p>
+        </div>
+      </div>
 
-      <div class="row g-4 mt-2">
-        <div class="col-md-6" data-reveal>
-          <article class="project-card">
-            <div class="project-cover cover-starbucks"><img src="assets/img/project-starbucks.webp" alt="Starbucks heuristic evaluation cover" loading="lazy" width="900" height="644"><span class="view-chip">View</span></div>
-            <div class="project-body">
-              <ul class="chip-list"><li>UX research</li><li>Mobile app</li></ul>
-              <h3>Starbucks — Heuristic Evaluation</h3>
-              <p>An audit of the Starbucks app against Nielsen’s usability heuristics, with the problems I found and redesign suggestions.</p>
-              <a href="#contact" class="text-link">Read case study <i class="bi bi-arrow-right"></i></a>
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project project-wide" data-category="ux" data-reveal="project">
+          <div class="project-cover">
+            <div class="cover-media"><img src="assets/img/project-starbucks.webp" alt="Starbucks heuristic evaluation cover" loading="lazy" width="900" height="644"></div>
+            <span class="view-cursor" aria-hidden="true">View</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span class="project-num">01</span><ul class="chip-list"><li>UX research</li><li>Mobile app</li></ul></div>
+            <h3>Starbucks — Heuristic Evaluation</h3>
+            <p>An audit of the Starbucks app against Nielsen’s usability heuristics, with the problems I found and redesign suggestions.</p>
+            <div class="project-foot">
+              <a href="#contact" class="text-link stretched-link">Read case study</a>
+              <span class="arrow-btn" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
             </div>
-          </article>
-        </div>
-        <div class="col-md-6" data-reveal>
-          <article class="project-card">
-            <div class="project-cover cover-biryani"><span class="cover-title">Biryani Aura</span><img src="assets/img/biryani-dish.webp" alt="" loading="lazy" width="360" height="322"><span class="view-chip">View</span></div>
-            <div class="project-body">
-              <ul class="chip-list"><li>UI design</li><li>Food ordering</li></ul>
-              <h3>Biryani Aura</h3>
-              <p>A restaurant brand experience designed to make browsing the menu and placing an order quick and appetising.</p>
-              <a href="#contact" class="text-link">Read case study <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="project" data-category="ui" data-reveal="project">
+          <div class="project-cover">
+            <div class="cover-media cover-biryani"><span class="cover-title">Biryani Aura</span><img src="assets/img/biryani-dish.webp" alt="" loading="lazy" width="360" height="322"></div>
+            <span class="view-cursor" aria-hidden="true">View</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span class="project-num">02</span><ul class="chip-list"><li>UI design</li><li>Food ordering</li></ul></div>
+            <h3>Biryani Aura</h3>
+            <p>A restaurant brand experience designed to make browsing the menu and placing an order quick and appetising.</p>
+            <div class="project-foot">
+              <a href="#contact" class="text-link stretched-link">Read case study</a>
+              <span class="arrow-btn" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
             </div>
-          </article>
-        </div>
-        <div class="col-md-6" data-reveal>
-          <article class="project-card">
-            <div class="project-cover cover-coffee"><span class="cover-title">AMG Coffee</span><img class="beans" src="assets/img/coffee-beans.webp" alt="" loading="lazy" width="735" height="420"><img class="machine" src="assets/img/coffee-machine.webp" alt="" loading="lazy" width="360" height="450"><span class="view-chip">View</span></div>
-            <div class="project-body">
-              <ul class="chip-list"><li>UI design</li><li>Café brand</li></ul>
-              <h3>AMG Coffee</h3>
-              <p>A warm, illustrated café experience with a hand-drawn visual style that sets it apart from typical coffee brands.</p>
-              <a href="#contact" class="text-link">Read case study <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="project" data-category="ui" data-reveal="project">
+          <div class="project-cover">
+            <div class="cover-media cover-coffee"><span class="cover-title">AMG Coffee</span><img class="beans" src="assets/img/coffee-beans.webp" alt="" loading="lazy" width="735" height="420"><img class="machine" src="assets/img/coffee-machine.webp" alt="" loading="lazy" width="360" height="450"></div>
+            <span class="view-cursor" aria-hidden="true">View</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span class="project-num">03</span><ul class="chip-list"><li>UI design</li><li>Café brand</li></ul></div>
+            <h3>AMG Coffee</h3>
+            <p>A warm, illustrated café experience with a hand-drawn visual style that sets it apart from typical coffee brands.</p>
+            <div class="project-foot">
+              <a href="#contact" class="text-link stretched-link">Read case study</a>
+              <span class="arrow-btn" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
             </div>
-          </article>
-        </div>
-        <div class="col-md-6" data-reveal>
-          <article class="project-card">
-            <div class="project-cover"><img src="assets/img/project-dotkey.webp" alt="Dot &amp; Key skincare products cover" loading="lazy" width="736" height="490"><span class="view-chip">View</span></div>
-            <div class="project-body">
-              <ul class="chip-list"><li>E-commerce</li><li>UI design</li></ul>
-              <h3>Dot &amp; Key — Skincare Store</h3>
-              <p>A shopping experience for a skincare brand, focused on clear product display and an easy checkout.</p>
-              <a href="#contact" class="text-link">Read case study <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="project project-wide" data-category="ui ecommerce" data-reveal="project">
+          <div class="project-cover">
+            <div class="cover-media"><img src="assets/img/project-dotkey.webp" alt="Dot &amp; Key skincare products cover" loading="lazy" width="682" height="486" class="cover-dotkey"></div>
+            <span class="view-cursor" aria-hidden="true">View</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span class="project-num">04</span><ul class="chip-list"><li>E-commerce</li><li>UI design</li></ul></div>
+            <h3>Dot &amp; Key — Skincare Store</h3>
+            <p>A shopping experience for a skincare brand, focused on clear product display and an easy checkout.</p>
+            <div class="project-foot">
+              <a href="#contact" class="text-link stretched-link">Read case study</a>
+              <span class="arrow-btn" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
             </div>
-          </article>
-        </div>
+          </div>
+        </article>
       </div>
       <p class="disclaimer" data-reveal>Starbucks and Dot &amp; Key are self-initiated concept projects and are not affiliated with those brands. Full case studies are coming soon; ask me for a walkthrough.</p>
     </div>
@@ -481,6 +517,6 @@
 
 <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 <script src="vendor/gsap/gsap.min.js" defer></script>
-<script src="js/main.js?v=6" defer></script>
+<script src="js/main.js?v=7" defer></script>
 </body>
 </html>
