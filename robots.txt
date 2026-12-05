@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prajwal90089.github.io/uiux-design-project/sitemap.xml

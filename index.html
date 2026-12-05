@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bhoomika Shivappa — UI/UX Designer &amp; Freelancer, Bengaluru</title>
+  <meta name="description" content="Bhoomika Shivappa is a UI/UX designer and freelancer in Bengaluru, designing clean, user-friendly websites and mobile apps with Figma, HTML, CSS and Bootstrap. Open to freelance work and internships.">
+  <meta name="author" content="Bhoomika Shivappa">
+  <meta name="theme-color" content="#6E0A12">
+  <link rel="canonical" href="https://prajwal90089.github.io/uiux-design-project/">
+
+  <!-- Social previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bhoomika Shivappa — UI/UX Designer">
+  <meta property="og:description" content="I design digital experiences that feel simple. UI/UX design for web and mobile, from research to polished Figma prototypes.">
+  <meta property="og:url" content="https://prajwal90089.github.io/uiux-design-project/">
+  <meta property="og:image" content="https://prajwal90089.github.io/uiux-design-project/assets/logo/icon-512.png">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,400;0,500;0,600;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+
+  <!-- Decide before first paint whether the intro plays (once per session, never with reduced motion) -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var seen = false;
+      try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!seen && !reduce) document.documentElement.classList.add('intro-active');
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Bhoomika Shivappa",
+    "jobTitle": "UI/UX Designer",
+    "url": "https://prajwal90089.github.io/uiux-design-project/",
+    "email": "mailto:bhoomikashivappa08@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressRegion": "Karnataka", "addressCountry": "IN" },
+    "knowsAbout": ["UI design", "UX design", "User research", "Wireframing", "Prototyping", "Figma", "HTML", "CSS", "Bootstrap"],
+    "sameAs": ["https://www.instagram.com/mystic_ux.lab/"]
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ INTRO: logo draw → signature → logo flies to navbar + curtain lift ============ -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-curtain"></div>
+  <div class="intro-stage">
+    <svg class="intro-logo" id="introLogo" viewBox="-6 -6 364 514" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="intro-logo-shape" points="0,415 0,120 217,0 352,78 352,146 207,231 352,311 352,378 141,502 141,421 279,345 141,268 141,196 284,111 217,74 69,155 69,456"/>
+    </svg>
+    <div class="intro-signature" id="introSignature"><span>Bhoomika Shivappa</span></div>
+    <div class="intro-role" id="introRole">UI/UX Designer</div>
+  </div>
+  <button type="button" class="intro-skip" id="introSkip">Skip intro <i class="bi bi-chevron-right"></i></button>
+</div>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="site-header" id="siteHeader">
+  <nav class="container nav-inner" aria-label="Main">
+    <a class="brand" href="#home" aria-label="Bhoomika Shivappa — home">
+      <img id="navLogo" src="assets/logo/logo-cream.svg" alt="" width="22" height="31">
+    </a>
+    <ul class="nav-links d-none d-lg-flex" id="navLinks">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li class="nav-indicator" id="navIndicator" aria-hidden="true"></li>
+    </ul>
+    <div class="d-flex align-items-center gap-2">
+      <a href="#contact" class="btn-pill btn-gold btn-sm-pill d-none d-sm-inline-flex magnetic">Hire Me</a>
+      <button class="menu-toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div class="offcanvas offcanvas-top mobile-menu" tabindex="-1" id="mobileMenu" aria-label="Menu">
+  <div class="offcanvas-header container">
+    <img src="assets/logo/logo-cream.svg" alt="" width="22" height="31">
+    <button type="button" class="menu-close" data-bs-dismiss="offcanvas" aria-label="Close menu"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="offcanvas-body container">
+    <ul class="mobile-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#contact" class="btn-pill btn-gold mt-4">Hire Me</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="status-pill hero-anim"><span class="status-dot"></span>Open to work · Freelance · Internships</span>
+          <h1 class="hero-title">
+            <span class="line"><span class="hero-anim">Hi, I’m Bhoomika.</span></span>
+            <span class="line"><span class="hero-anim">I design digital</span></span>
+            <span class="line"><span class="hero-anim">experiences that</span></span>
+            <span class="line"><span class="hero-anim">feel <em class="accent-word">simple.<svg class="underline-stroke" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg></em></span></span>
+          </h1>
+          <p class="hero-lead hero-anim">I turn ideas into clear, intuitive digital experiences for web and mobile, through user research, wireframing and prototyping in Figma, and I can hand them over as working HTML, CSS and Bootstrap.</p>
+          <div class="d-flex flex-wrap gap-3 hero-anim">
+            <a href="#projects" class="btn-pill btn-gold magnetic">View my work <i class="bi bi-arrow-right"></i></a>
+            <a href="#about" class="btn-pill btn-outline">About me</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-visual hero-anim" id="heroVisual">
+            <div class="hero-glow"></div>
+            <img src="assets/img/hero-devices.webp" alt="Portfolio website shown on a laptop, tablet and phone" width="1100" height="1016" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5">
+          <p class="eyebrow" data-reveal>About me</p>
+          <h2 class="section-title" data-reveal>Design with purpose.<br>Create with passion.</h2>
+          <div class="mt-4" data-reveal="mask">
+            <div class="photo-frame">
+              <img src="assets/img/bhoomika.webp" alt="Portrait of Bhoomika Shivappa" width="608" height="608" loading="lazy">
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="about-copy" data-reveal>
+            <p>I’m <strong>Bhoomika Shivappa</strong>, a UI/UX designer and freelancer with a background in <strong>Computer Science</strong>. I enjoy understanding what users need and turning ideas into simple, attractive designs.</p>
+            <p>I work in <strong>Figma</strong> for research, wireframes and prototypes, use <strong>Claude with the Figma MCP</strong> to speed up my workflow, and build front ends in <strong>HTML, CSS and Bootstrap</strong>. I believe in continuous learning and in designing experiences that make people’s lives easier.</p>
+            <p>My mark joins my initials, <strong>B</strong> and <strong>S</strong>, into one geometric form. I’m currently taking on freelance projects and I’m open to internship opportunities.</p>
+          </div>
+          <div class="row g-3 mt-2">
+            <div class="col-6" data-reveal><div class="fact-card"><h3>CS graduate</h3><p>Technical background</p></div></div>
+            <div class="col-6" data-reveal><div class="fact-card"><h3>Figma</h3><p>Primary design tool</p></div></div>
+            <div class="col-6" data-reveal><div class="fact-card"><h3>Web + Mobile</h3><p>Design focus</p></div></div>
+            <div class="col-6" data-reveal><div class="fact-card"><h3>Bengaluru</h3><p>Karnataka, India</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section pt-0" id="skills">
+    <div class="container">
+      <div class="panel">
+        <p class="eyebrow" data-reveal>Skills</p>
+        <h2 class="section-title section-title-sm" data-reveal>What I bring to a project</h2>
+        <div class="row g-3 mt-3">
+          <div class="col-sm-6 col-lg-3" data-reveal><div class="skill-card"><span class="icon-tile"><i class="bi bi-search"></i></span><h3>User research</h3><p>Understanding user needs and pain points before designing.</p></div></div>
+          <div class="col-sm-6 col-lg-3" data-reveal><div class="skill-card"><span class="icon-tile"><i class="bi bi-layout-text-window"></i></span><h3>Wireframing</h3><p>Mapping structure and flow quickly, before any visuals.</p></div></div>
+          <div class="col-sm-6 col-lg-3" data-reveal><div class="skill-card"><span class="icon-tile"><i class="bi bi-cursor"></i></span><h3>Prototyping</h3><p>Interactive Figma prototypes to test ideas early.</p></div></div>
+          <div class="col-sm-6 col-lg-3" data-reveal><div class="skill-card"><span class="icon-tile"><i class="bi bi-stars"></i></span><h3>Visual UI design</h3><p>Clean, consistent interfaces with clear hierarchy.</p></div></div>
+        </div>
+        <ul class="tag-list mt-4" data-reveal>
+          <li>Figma</li><li>Claude + Figma MCP</li><li>HTML</li><li>CSS</li><li>Bootstrap</li>
+          <li>Heuristic evaluation</li><li>User flows</li><li>Responsive design</li><li>Design systems</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section section-cream" id="projects">
+    <div class="container">
+      <p class="eyebrow eyebrow-red" data-reveal>Selected work</p>
+      <h2 class="section-title" data-reveal>My projects</h2>
+      <p class="section-sub" data-reveal>A mix of UX analysis and UI design across food, coffee, beauty and retail.</p>
+
+      <div class="row g-4 mt-2">
+        <div class="col-md-6" data-reveal>
+          <article class="project-card">
+            <div class="project-cover cover-starbucks"><img src="assets/img/project-starbucks.webp" alt="Starbucks heuristic evaluation cover" loading="lazy" width="900" height="644"><span class="view-chip">View</span></div>
+            <div class="project-body">
+              <ul class="chip-list"><li>UX research</li><li>Mobile app</li></ul>
+              <h3>Starbucks — Heuristic Evaluation</h3>
+              <p>An audit of the Starbucks app against Nielsen’s usability heuristics, with the problems I found and redesign suggestions.</p>
+              <a href="#contact" class="text-link">Read case study <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6" data-reveal>
+          <article class="project-card">
+            <div class="project-cover cover-biryani"><span class="cover-title">Biryani Aura</span><img src="assets/img/biryani-dish.webp" alt="" loading="lazy" width="360" height="322"><span class="view-chip">View</span></div>
+            <div class="project-body">
+              <ul class="chip-list"><li>UI design</li><li>Food ordering</li></ul>
+              <h3>Biryani Aura</h3>
+              <p>A restaurant brand experience designed to make browsing the menu and placing an order quick and appetising.</p>
+              <a href="#contact" class="text-link">Read case study <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6" data-reveal>
+          <article class="project-card">
+            <div class="project-cover cover-coffee"><span class="cover-title">AMG Coffee</span><img class="beans" src="assets/img/coffee-beans.webp" alt="" loading="lazy" width="735" height="420"><img class="machine" src="assets/img/coffee-machine.webp" alt="" loading="lazy" width="360" height="450"><span class="view-chip">View</span></div>
+            <div class="project-body">
+              <ul class="chip-list"><li>UI design</li><li>Café brand</li></ul>
+              <h3>AMG Coffee</h3>
+              <p>A warm, illustrated café experience with a hand-drawn visual style that sets it apart from typical coffee brands.</p>
+              <a href="#contact" class="text-link">Read case study <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6" data-reveal>
+          <article class="project-card">
+            <div class="project-cover"><img src="assets/img/project-dotkey.webp" alt="Dot &amp; Key skincare products cover" loading="lazy" width="736" height="490"><span class="view-chip">View</span></div>
+            <div class="project-body">
+              <ul class="chip-list"><li>E-commerce</li><li>UI design</li></ul>
+              <h3>Dot &amp; Key — Skincare Store</h3>
+              <p>A shopping experience for a skincare brand, focused on clear product display and an easy checkout.</p>
+              <a href="#contact" class="text-link">Read case study <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+      </div>
+      <p class="disclaimer" data-reveal>Starbucks and Dot &amp; Key are self-initiated concept projects and are not affiliated with those brands. Full case studies are coming soon; ask me for a walkthrough.</p>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section" id="services">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Services</p>
+      <h2 class="section-title" data-reveal>How I can help</h2>
+      <div class="row g-3 mt-3">
+        <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-phone"></i></span><h3>Mobile app design</h3><p>Attractive, easy-to-use mobile app screens.</p></div></div>
+        <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-person"></i></span><h3>UX design</h3><p>Smooth, user-friendly experiences built on real user needs and easy navigation.</p></div></div>
+        <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-cart3"></i></span><h3>E-commerce UI</h3><p>Shopping experiences with clear product displays and easy checkout.</p></div></div>
+        <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-window"></i></span><h3>UI design</h3><p>Clean, visually appealing interfaces for websites and apps.</p></div></div>
+        <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-grid-1x2"></i></span><h3>Dashboard design</h3><p>Clear dashboards that surface the data and insights that matter.</p></div></div>
+        <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-arrow-repeat"></i></span><h3>Website redesign</h3><p>Fresh, modern layouts for existing websites, without losing what works.</p></div></div>
+        <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-code-slash"></i></span><h3>Figma to website</h3><p>Designs turned into responsive HTML, CSS and Bootstrap pages.</p></div></div>
+        <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-clipboard-check"></i></span><h3>UX audit</h3><p>Heuristic reviews of existing products with clear, prioritised fixes.</p></div></div>
+        <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-rocket-takeoff"></i></span><h3>Full builds with a partner</h3><p>Development, AI features and SEO delivered together with Prajwal A.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM / COLLABORATION ============ -->
+  <section class="section section-dark" id="team">
+    <div class="container">
+      <div class="text-center mx-auto" style="max-width:640px">
+        <p class="eyebrow" data-reveal>Collaboration</p>
+        <h2 class="section-title" data-reveal>Design meets engineering</h2>
+        <p class="section-sub on-dark" data-reveal>For projects that need more than design, I partner with a software engineer, so you get research, UI, code, AI features and SEO from one team.</p>
+      </div>
+      <div class="row g-4 mt-3 justify-content-center team-row">
+        <div class="col-md-6 col-lg-5" data-reveal="left">
+          <div class="team-card">
+            <img src="assets/img/bhoomika.webp" alt="Bhoomika Shivappa" width="120" height="120" loading="lazy">
+            <div>
+              <h3>Bhoomika Shivappa</h3>
+              <p class="team-role">UI/UX Designer</p>
+              <ul class="tag-list tag-list-sm"><li>User research</li><li>Figma</li><li>Prototyping</li><li>HTML / CSS / Bootstrap</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-5" data-reveal="right">
+          <div class="team-card">
+            <img src="assets/img/prajwal.webp" alt="Prajwal A" width="120" height="120" loading="lazy">
+            <div>
+              <h3>Prajwal A</h3>
+              <p class="team-role">Software Engineer · PES Shimoga</p>
+              <ul class="tag-list tag-list-sm"><li>Data engineering</li><li>AI full-stack</li><li>SEO</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flow" data-reveal>
+        <span>Research</span><i class="bi bi-arrow-right"></i><span>Design</span><i class="bi bi-arrow-right"></i><span>Build</span><i class="bi bi-arrow-right"></i><span>Launch &amp; SEO</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section" id="contact">
+    <div class="container">
+      <p class="eyebrow" data-reveal>Contact</p>
+      <h2 class="section-title" data-reveal>Let’s start a project</h2>
+      <div class="row g-4 mt-2">
+        <div class="col-lg-4" data-reveal>
+          <div class="panel panel-tight h-100">
+            <h3 class="card-heading">Get in touch</h3>
+            <p class="muted">Share a few details about your design requirement or opportunity. I usually reply within 24 hours.</p>
+            <a class="contact-row" href="mailto:bhoomikashivappa08@gmail.com"><i class="bi bi-envelope"></i><span><small>Email</small>bhoomikashivappa08@gmail.com</span></a>
+            <a class="contact-row" href="https://www.instagram.com/mystic_ux.lab/" target="_blank" rel="noopener"><i class="bi bi-instagram"></i><span><small>Instagram</small>@mystic_ux.lab</span></a>
+            <div class="contact-row"><i class="bi bi-geo-alt"></i><span><small>Location</small>Bengaluru, Karnataka</span></div>
+          </div>
+        </div>
+        <div class="col-lg-8" data-reveal>
+          <form class="panel panel-tight contact-form" id="contactForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6 field">
+                <input type="text" id="cf-name" name="name" placeholder=" " required autocomplete="name">
+                <label for="cf-name">Name</label>
+              </div>
+              <div class="col-md-6 field">
+                <input type="email" id="cf-email" name="email" placeholder=" " required autocomplete="email">
+                <label for="cf-email">Email</label>
+              </div>
+              <div class="col-md-6 field">
+                <input type="tel" id="cf-phone" name="phone" placeholder=" " autocomplete="tel">
+                <label for="cf-phone">Phone number (optional)</label>
+              </div>
+              <div class="col-md-6 field field-select">
+                <select id="cf-type" name="project_type" required>
+                  <option value="" selected disabled>Select one</option>
+                  <option>Mobile app design</option>
+                  <option>UX design</option>
+                  <option>E-commerce UI</option>
+                  <option>UI design</option>
+                  <option>Dashboard design</option>
+                  <option>Website redesign</option>
+                  <option>Figma to website</option>
+                  <option>UX audit</option>
+                  <option>Full build (design + development)</option>
+                  <option>Internship / job opportunity</option>
+                  <option>Collaboration</option>
+                  <option>Something else</option>
+                </select>
+                <label for="cf-type" class="label-static">Project type</label>
+              </div>
+              <div class="col-12 field">
+                <textarea id="cf-message" name="message" rows="5" placeholder=" " required></textarea>
+                <label for="cf-message">How can I help?</label>
+              </div>
+              <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                <button type="submit" class="btn-pill btn-gold submit-btn" id="submitBtn">
+                  <span class="btn-label">Send message <i class="bi bi-arrow-right"></i></span>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span class="btn-done"><i class="bi bi-check-lg"></i> Sent</span>
+                </button>
+                <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section pt-0" id="faq">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <p class="eyebrow" data-reveal>FAQ</p>
+          <h2 class="section-title" data-reveal>Curious about something?</h2>
+          <p class="muted" data-reveal>Common questions about my work, process and availability.</p>
+          <div class="panel panel-tight mt-4" data-reveal>
+            <h3 class="card-heading">Still have questions?</h3>
+            <p class="muted">Feel free to reach out. I’d love to hear from you.</p>
+            <a href="#contact" class="btn-pill btn-outline">Contact me <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-8">
+          <div class="faq" id="faqList">
+            <div class="faq-item open" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq1"><span class="faq-num">01</span>What services do you offer?<span class="faq-icon"></span></button>
+              <div class="faq-a" id="faq1"><p>Mobile app design, UX design, e-commerce UI, UI design, dashboard design, website redesigns, UX audits, and turning Figma designs into HTML, CSS and Bootstrap websites.</p></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq2"><span class="faq-num">02</span>Which tools do you use?<span class="faq-icon"></span></button>
+              <div class="faq-a" id="faq2"><p>Figma for research, wireframes and prototypes, Claude with the Figma MCP to speed up my design workflow, and HTML, CSS and Bootstrap when a design needs to become a working page.</p></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq3"><span class="faq-num">03</span>Do you work on both mobile and website designs?<span class="faq-icon"></span></button>
+              <div class="faq-a" id="faq3"><p>Yes. I design for mobile apps and websites, and every layout I make is planned to work across phone, tablet and desktop.</p></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq4"><span class="faq-num">04</span>Can I see your previous projects?<span class="faq-icon"></span></button>
+              <div class="faq-a" id="faq4"><p>Yes. A selection is in the <a href="#projects">Projects</a> section above. Get in touch and I’m happy to walk you through the full Figma files and my process.</p></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq5"><span class="faq-num">05</span>Are you available for freelance work or internships?<span class="faq-icon"></span></button>
+              <div class="faq-a" id="faq5"><p>Yes, both. I’m taking on freelance projects and I’m open to internship opportunities and collaborations.</p></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq6"><span class="faq-num">06</span>How can I contact you?<span class="faq-icon"></span></button>
+              <div class="faq-a" id="faq6"><p>Use the <a href="#contact">contact form</a>, email <a href="mailto:bhoomikashivappa08@gmail.com">bhoomikashivappa08@gmail.com</a>, or message <a href="https://www.instagram.com/mystic_ux.lab/" target="_blank" rel="noopener">@mystic_ux.lab</a> on Instagram.</p></div>
+            </div>
+            <div class="faq-item" data-reveal>
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq7"><span class="faq-num">07</span>How do you price a project?<span class="faq-icon"></span></button>
+              <div class="faq-a" id="faq7"><p>It depends on the scope: the number of screens, whether research or development is included, and the timeline. Share your requirements and I’ll send a clear quote before any work starts.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <img src="assets/logo/logo-cream.svg" alt="Bhoomika Shivappa logo" width="22" height="31" class="mb-3">
+        <p class="muted">UI/UX design for clean, modern and user-friendly websites and mobile apps, from wireframes to polished Figma prototypes.</p>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <h4 class="footer-title">Explore</h4>
+        <ul class="footer-links"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li><li><a href="#faq">FAQ</a></li></ul>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <h4 class="footer-title">Services</h4>
+        <ul class="footer-links"><li><a href="#services">Mobile app design</a></li><li><a href="#services">UX design</a></li><li><a href="#services">E-commerce UI</a></li><li><a href="#services">UI design</a></li><li><a href="#services">Dashboard design</a></li><li><a href="#services">Website redesign</a></li></ul>
+      </div>
+      <div class="col-md-4 col-lg-4">
+        <h4 class="footer-title">Stay updated</h4>
+        <p class="muted">Design tips and new work, now and then.</p>
+        <form class="subscribe" id="subscribeForm" novalidate>
+          <label for="sub-email" class="visually-hidden">Email address</label>
+          <input type="email" id="sub-email" name="email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="form-status small mt-2" id="subscribeStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Bhoomika Shivappa · Designed by Bhoomika Shivappa · Developed by Prajwal A</span>
+      <span>bhoomikashivappa08@gmail.com · @mystic_ux.lab · Bengaluru</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="vendor/gsap/gsap.min.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

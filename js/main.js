@@ -1,0 +1,355 @@
+/* =========================================================
+   Bhoomika Shivappa — Portfolio interactions
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- Config ----------
+     Paste a form endpoint (e.g. https://formspree.io/f/xxxxxxx) to deliver
+     messages straight to email. While empty, the forms fall back to opening
+     the visitor's email app with the message filled in. */
+  var CONFIG = {
+    contactEndpoint: '',
+    newsletterEndpoint: '',
+    email: 'bhoomikashivappa08@gmail.com'
+  };
+
+  var root = document.documentElement;
+  var body = document.body;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* ---------- Hero entrance ---------- */
+  function startHero() {
+    document.querySelectorAll('.hero-anim').forEach(function (el, i) {
+      el.style.setProperty('--i', i);
+    });
+    requestAnimationFrame(function () {
+      body.classList.add('hero-in');
+      var visual = document.getElementById('heroVisual');
+      if (visual && !reduceMotion) {
+        setTimeout(function () { visual.querySelector('img').classList.add('hero-float'); }, 1400);
+      }
+    });
+  }
+
+  /* ---------- Intro: logo draw → signature → logo flies to navbar + curtain lift ---------- */
+  function runIntro() {
+    var intro = document.getElementById('intro');
+    if (!root.classList.contains('intro-active') || !intro) { startHero(); return; }
+
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+      root.classList.remove('intro-active');
+      intro.remove();
+      startHero();
+    }
+
+    if (typeof window.gsap === 'undefined') { finish(); return; }
+    var gsap = window.gsap;
+
+    var logo = document.getElementById('introLogo');
+    var shape = logo.querySelector('.intro-logo-shape');
+    var signature = document.getElementById('introSignature');
+    var role = document.getElementById('introRole');
+    var curtain = intro.querySelector('.intro-curtain');
+    var navLogo = document.getElementById('navLogo');
+    var skip = document.getElementById('introSkip');
+
+    var length = shape.getTotalLength ? shape.getTotalLength() : 2400;
+    gsap.set(shape, { strokeDasharray: length, strokeDashoffset: length });
+    gsap.set(signature, { clipPath: 'inset(-40% 110% -40% -10%)' });
+
+    function flyTarget() {
+      var from = logo.getBoundingClientRect();
+      var to = navLogo.getBoundingClientRect();
+      // the SVG viewBox has 6px of stroke padding on each side (364 vs 352)
+      var visibleWidth = from.width * 352 / 364;
+      return {
+        x: (to.left + to.width / 2) - (from.left + from.width / 2),
+        y: (to.top + to.height / 2) - (from.top + from.height / 2),
+        scale: to.width / visibleWidth
+      };
+    }
+
+    var tl = gsap.timeline({ paused: true, onComplete: finish });
+    tl.to(shape, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 0.2)
+      .to(shape, { fillOpacity: 1, duration: 0.35, ease: 'power1.out' }, 1.4)
+      .to(logo, { filter: 'drop-shadow(0 0 18px rgba(242,184,75,.45))', duration: 0.35 }, 1.4)
+      .to(signature, { clipPath: 'inset(-40% -10% -40% -10%)', duration: 1.2, ease: 'power1.inOut' }, 1.7)
+      .to(role, { opacity: 1, duration: 0.4 }, 2.6)
+      .to([signature, role], { opacity: 0, y: -10, duration: 0.3, ease: 'power1.in' }, 3.1)
+      .add(function () {
+        var t = flyTarget();
+        gsap.to(logo, { x: t.x, y: t.y, scale: t.scale, filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))', duration: 0.8, ease: 'power3.inOut' });
+      }, 3.2)
+      .to(shape, { strokeOpacity: 0, duration: 0.3 }, 3.3)
+      .to(curtain, { yPercent: -100, duration: 0.8, ease: 'power3.inOut' }, 3.3)
+      .to(skip, { opacity: 0, duration: 0.2 }, 3.2)
+      .to({}, { duration: 0.75 }, 3.3); // let the logo land before swapping in the real navbar logo
+
+    function skipIntro() {
+      if (finished) return;
+      tl.kill();
+      gsap.to(intro, { opacity: 0, duration: 0.3, onComplete: finish });
+    }
+    skip.addEventListener('click', skipIntro);
+    window.addEventListener('keydown', function onKey(e) {
+      if (e.key === 'Tab') return; // let keyboard users reach the Skip button
+      window.removeEventListener('keydown', onKey);
+      skipIntro();
+    });
+    intro.addEventListener('click', function (e) { if (e.target !== skip) skipIntro(); });
+
+    // Wait (briefly) for the signature font so the handwriting doesn't swap mid-stroke
+    var started = false;
+    function start() { if (!started) { started = true; tl.play(); } }
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load('64px "Mrs Saint Delafield"').then(start, start);
+      setTimeout(start, 1200);
+    } else {
+      start();
+    }
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  function initReveal() {
+    var items = document.querySelectorAll('[data-reveal]');
+    items.forEach(function (el) {
+      var siblings = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.hasAttribute('data-reveal'); });
+      el.style.setProperty('--i', Math.min(siblings.indexOf(el), 6));
+    });
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- Navbar: scrolled state, progress bar, back-to-top, active link ---------- */
+  function initNav() {
+    var header = document.getElementById('siteHeader');
+    var progress = document.getElementById('scrollProgress');
+    var toTop = document.getElementById('backToTop');
+    var indicator = document.getElementById('navIndicator');
+    var links = Array.prototype.slice.call(document.querySelectorAll('#navLinks a'));
+    var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+
+    function moveIndicator(link) {
+      if (!indicator || !link || !link.offsetParent) return;
+      indicator.style.width = link.offsetWidth + 'px';
+      indicator.style.transform = 'translateX(' + link.parentElement.offsetLeft + 'px)';
+    }
+
+    var ticking = false;
+    function onScroll() {
+      var y = window.scrollY;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle('scrolled', y > 20);
+      progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+      toTop.classList.toggle('show', y > 700);
+
+      var current = 0;
+      var mark = y + window.innerHeight * 0.35;
+      sections.forEach(function (s, i) { if (s && s.offsetTop <= mark) current = i; });
+      if (y + window.innerHeight >= document.documentElement.scrollHeight - 4) current = sections.length - 1;
+      links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+      moveIndicator(links[current]);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    window.addEventListener('resize', onScroll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(onScroll);
+    onScroll();
+
+    toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+  }
+
+  /* ---------- Mobile menu ---------- */
+  function initMobileMenu() {
+    var menuEl = document.getElementById('mobileMenu');
+    if (!menuEl) return;
+    menuEl.querySelectorAll('.mobile-links li').forEach(function (li, i) {
+      li.style.transitionDelay = (120 + i * 60) + 'ms';
+    });
+    menuEl.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!window.bootstrap) return;
+        e.preventDefault();
+        var target = document.querySelector(a.getAttribute('href'));
+        var oc = window.bootstrap.Offcanvas.getOrCreateInstance(menuEl);
+        menuEl.addEventListener('hidden.bs.offcanvas', function once() {
+          menuEl.removeEventListener('hidden.bs.offcanvas', once);
+          if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+        oc.hide();
+      });
+    });
+  }
+
+  /* ---------- FAQ accordion (one open at a time) ---------- */
+  function initFaq() {
+    var items = document.querySelectorAll('.faq-item');
+    items.forEach(function (item) {
+      var btn = item.querySelector('.faq-q');
+      btn.addEventListener('click', function () {
+        var willOpen = !item.classList.contains('open');
+        items.forEach(function (other) {
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+        if (willOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  /* ---------- Hero device tilt + magnetic buttons (desktop pointers only) ---------- */
+  function initPointerEffects() {
+    if (reduceMotion || !finePointer) return;
+
+    var hero = document.querySelector('.hero');
+    var img = document.querySelector('#heroVisual img');
+    if (hero && img) {
+      hero.addEventListener('mousemove', function (e) {
+        var r = hero.getBoundingClientRect();
+        var dx = (e.clientX - r.left) / r.width - 0.5;
+        var dy = (e.clientY - r.top) / r.height - 0.5;
+        img.style.transform = 'rotateY(' + (dx * 10) + 'deg) rotateX(' + (-dy * 8) + 'deg)';
+      });
+      hero.addEventListener('mouseleave', function () { img.style.transform = ''; });
+    }
+
+    document.querySelectorAll('.magnetic').forEach(function (btn) {
+      btn.addEventListener('mousemove', function (e) {
+        var r = btn.getBoundingClientRect();
+        var x = e.clientX - r.left - r.width / 2;
+        var y = e.clientY - r.top - r.height / 2;
+        btn.style.transform = 'translate(' + x * 0.2 + 'px,' + y * 0.3 + 'px)';
+      });
+      btn.addEventListener('mouseleave', function () { btn.style.transform = ''; });
+    });
+  }
+
+  /* ---------- Forms ---------- */
+  function setFieldValidity(form) {
+    var ok = true;
+    form.querySelectorAll('[required]').forEach(function (input) {
+      var valid = input.checkValidity();
+      var field = input.closest('.field');
+      if (field) field.classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
+    });
+    return ok;
+  }
+
+  function postJSON(url, data) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) { if (!res.ok) throw new Error('Request failed'); });
+  }
+
+  function initContactForm() {
+    var form = document.getElementById('contactForm');
+    var btn = document.getElementById('submitBtn');
+    var status = document.getElementById('formStatus');
+    if (!form) return;
+
+    form.addEventListener('input', function (e) {
+      var field = e.target.closest('.field');
+      if (field && field.classList.contains('invalid') && e.target.checkValidity()) field.classList.remove('invalid');
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.className = 'form-status';
+      if (!setFieldValidity(form)) {
+        status.textContent = 'Please fill in your name, a valid email, the project type and a message.';
+        status.classList.add('error');
+        var firstBad = form.querySelector('.invalid input, .invalid select, .invalid textarea');
+        if (firstBad) firstBad.focus();
+        return;
+      }
+      var data = Object.fromEntries(new FormData(form).entries());
+
+      if (!CONFIG.contactEndpoint) {
+        var subject = 'Project enquiry: ' + data.project_type + ' (' + data.name + ')';
+        var bodyText = data.message + '\n\n— ' + data.name + '\n' + data.email + (data.phone ? '\n' + data.phone : '');
+        window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+        status.textContent = 'Your email app should open with the message ready to send.';
+        status.classList.add('ok');
+        return;
+      }
+
+      btn.classList.add('loading'); btn.disabled = true;
+      postJSON(CONFIG.contactEndpoint, data).then(function () {
+        btn.classList.remove('loading'); btn.classList.add('done');
+        status.textContent = 'Thanks! I’ll get back to you within 24 hours.';
+        status.classList.add('ok');
+        form.reset();
+        setTimeout(function () { btn.classList.remove('done'); btn.disabled = false; }, 4000);
+      }).catch(function () {
+        btn.classList.remove('loading'); btn.disabled = false;
+        status.innerHTML = 'Something went wrong. Please email me at <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.';
+        status.classList.add('error');
+      });
+    });
+  }
+
+  function initSubscribe() {
+    var form = document.getElementById('subscribeForm');
+    var status = document.getElementById('subscribeStatus');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = form.querySelector('input');
+      status.className = 'form-status small mt-2';
+      if (!input.checkValidity()) {
+        status.textContent = 'Please enter a valid email address.';
+        status.classList.add('error');
+        return;
+      }
+      if (!CONFIG.newsletterEndpoint) {
+        window.location.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Subscribe me to updates') + '&body=' + encodeURIComponent('Please add ' + input.value + ' to your updates list.');
+        status.textContent = 'Your email app should open to confirm the subscription.';
+        status.classList.add('ok');
+        return;
+      }
+      postJSON(CONFIG.newsletterEndpoint, { email: input.value }).then(function () {
+        status.textContent = 'Subscribed. Thank you!';
+        status.classList.add('ok');
+        form.reset();
+      }).catch(function () {
+        status.textContent = 'Could not subscribe right now. Please try again later.';
+        status.classList.add('error');
+      });
+    });
+  }
+
+  /* ---------- Boot ---------- */
+  initReveal();
+  initNav();
+  initMobileMenu();
+  initFaq();
+  initPointerEffects();
+  initContactForm();
+  initSubscribe();
+  runIntro();
+})();
