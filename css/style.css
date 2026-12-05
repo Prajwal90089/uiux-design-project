@@ -348,7 +348,7 @@ html.js .collab-connector.is-visible .connector-badge { transform: none; transit
 @media (max-width: 991.98px) {
   .portrait, .portrait-right { max-width: 300px; margin: 2.5rem auto 0; }
   .about-copy { max-width: 680px; }
-  .collab-section { padding-top: 130px; }
+  .section.collab-section { padding-top: 150px; }
 }
 /* Mobile */
 @media (max-width: 575.98px) {
@@ -358,7 +358,7 @@ html.js .collab-connector.is-visible .connector-badge { transform: none; transit
   .portrait-right .portrait-badge { left: -8%; }
   .fact-card { padding: .95rem 1rem; }
   .fact-card h3 { font-size: 1rem; }
-  .collab-section { padding-top: 150px; }
+  .section.collab-section { padding-top: 160px; }
   /* Process steps become a numbered 2 x 2 grid, so no line starts with an arrow */
   .flow { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; counter-reset: step; }
   .flow li { font-size: .82rem; padding: .45rem .8rem; counter-increment: step; }
