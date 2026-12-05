@@ -282,7 +282,7 @@
     drift();
   }
 
-  /* ---------- Selected work: panel widen, filters, cursor bubble ---------- */
+  /* ---------- Selected work: panel widen, filters ---------- */
   function initProjects() {
     var section = document.getElementById('projects');
     var grid = document.getElementById('projectsGrid');
@@ -359,17 +359,6 @@
       btn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
       applyFilter(btn.dataset.filter);
     });
-
-    // Gold "View" bubble follows the cursor over each cover (desktop)
-    if (finePointer) {
-      grid.querySelectorAll('.project-cover').forEach(function (cover) {
-        cover.addEventListener('mousemove', function (e) {
-          var r = cover.getBoundingClientRect();
-          cover.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          cover.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        });
-      });
-    }
   }
 
   /* ---------- Forms ---------- */

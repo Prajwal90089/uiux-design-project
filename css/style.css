@@ -489,17 +489,6 @@ html.js .collab-connector.is-visible .connector-badge { transform: none; transit
 .project:hover .cover-coffee .machine { scale: 1.06; }
 .project:hover .cover-coffee .beans { scale: 1.03; }
 
-/* "View" bubble that follows the cursor over the cover */
-.view-cursor {
-  position: absolute; left: var(--mx, 50%); top: var(--my, 50%); z-index: 2;
-  width: 86px; height: 86px; margin: -43px 0 0 -43px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--gold); color: var(--ink);
-  font-weight: 700; font-size: .88rem; pointer-events: none;
-  transform: scale(0); transition: transform .4s var(--ease);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .55);
-}
-.project:hover .view-cursor { transform: scale(1); }
-
 .project-body { position: relative; flex: 1; display: flex; flex-direction: column; padding: 1.3rem 1.6rem 1.5rem; }
 .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .project-num { font-family: var(--font-serif); font-size: 1.05rem; color: var(--gold); }
@@ -550,7 +539,6 @@ html.js .projects-grid .project.is-entering { opacity: 0; transform: scale(.94) 
 @media (max-width: 767.98px) {
   .project, .project-wide, .projects-grid.is-filtered .project { grid-column: 1 / -1; }
   .projects-grid { --cover-h: clamp(190px, 56vw, 260px); }
-  .view-cursor { display: none; }
 }
 @media (max-width: 575.98px) {
   .project-body { padding: 1.2rem 1.2rem 1.3rem; }
@@ -558,7 +546,6 @@ html.js .projects-grid .project.is-entering { opacity: 0; transform: scale(.94) 
   .project { border-radius: 20px; }
   .filter-tabs button { padding: .5rem .7rem; font-size: .8rem; }
 }
-@media (hover: none) { .view-cursor { display: none; } }
 
 /* ---------- Contact ---------- */
 .contact-row {
