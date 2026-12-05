@@ -191,8 +191,14 @@ body.hero-in .underline-stroke path { stroke-dashoffset: 0; transition: stroke-d
 /* ---------- About ---------- */
 .about-copy p { color: var(--text-muted); font-size: 1.02rem; }
 .about-copy strong { color: var(--text); font-weight: 700; }
-.photo-frame { border-radius: 200px 200px var(--radius) var(--radius); overflow: hidden; max-width: 360px; border: 1px solid var(--line); background: var(--maroon-raised); }
-.photo-frame img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+/* Circular portrait with a gold ring (border + padding, so the reveal clip-path never cuts it off) */
+.photo-frame {
+  border-radius: 50%; overflow: hidden; max-width: 340px; aspect-ratio: 1 / 1;
+  border: 3px solid var(--gold); padding: 8px; background: var(--maroon-raised);
+  box-sizing: border-box; transition: transform .5s var(--ease);
+}
+.photo-frame:hover { transform: scale(1.02); }
+.photo-frame img { display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; object-position: 50% 25%; }
 .fact-card {
   background: var(--maroon-raised); border: 1px solid var(--line); border-radius: var(--radius-sm);
   padding: 1.1rem 1.25rem; height: 100%;
@@ -203,8 +209,8 @@ body.hero-in .underline-stroke path { stroke-dashoffset: 0; transition: stroke-d
 .fact-card p { margin: 0; font-size: .85rem; color: var(--text-muted); }
 
 .photo-frame-right { margin-left: auto; }
-.photo-frame-right img { object-position: 50% 30%; }
-.photo-caption { text-align: right; max-width: 360px; margin: .9rem 0 0 auto; color: var(--text-muted); font-size: .9rem; }
+.photo-frame-right img { object-position: 50% 28%; }
+.photo-caption { text-align: center; max-width: 340px; margin: 1rem 0 0 auto; color: var(--text-muted); font-size: .9rem; }
 .photo-caption strong { color: var(--text); }
 .section-dark .fact-card { background: var(--maroon); }
 
@@ -462,9 +468,9 @@ html.intro-active .intro {
   .section { padding: 80px 0; }
   .hero { padding: 130px 0 70px; }
   .hero-visual img { max-width: 420px; }
-  .photo-frame { max-width: 300px; }
+  .photo-frame { max-width: 280px; }
   .photo-frame-right { margin-left: 0; }
-  .photo-caption { text-align: left; margin-left: 0; }
+  .photo-caption { max-width: 280px; margin-left: 0; }
 }
 @media (max-width: 575.98px) {
   .team-card { flex-direction: column; text-align: center; }
