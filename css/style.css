@@ -470,21 +470,60 @@ html.js .collab-connector.is-visible .connector-badge { transform: none; transit
   box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(255, 255, 255, .08);
   transition: transform 1.4s var(--ease);
 }
-.cover-media > img { width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease); }
-.cover-media > img.cover-dotkey { object-position: 50% 0; }
-.project:hover .cover-media > img { scale: 1.06; }
+/* Covers: each project's real screens, staged on its own brand colours */
+.cover-media img { display: block; pointer-events: none; -webkit-user-drag: none; }
+.cover-tag {
+  position: absolute; left: 14px; top: 14px; z-index: 5;
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .32rem .7rem; border-radius: 999px; font-size: .7rem; font-weight: 700; letter-spacing: .02em;
+  background: rgba(20, 8, 10, .55); color: #fff; backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .14);
+}
+.cover-tag .figma-ic { width: 8px; height: 12px; }
 
-/* Biryani: dish centred on a warm glow */
-.cover-biryani { background: radial-gradient(circle at 50% 55%, #ff8f6e 0%, #e3604f 45%, #a83a30 100%); }
-.cover-biryani > img { position: absolute; left: 50%; top: 50%; width: auto; height: 82%; object-fit: contain; transform: translate(-50%, -48%); filter: drop-shadow(0 18px 22px rgba(60, 10, 0, .45)); }
-.project:hover .cover-biryani > img { scale: 1.07; rotate: -4deg; }
+/* Phone mockups (apps): one in front, two fanned behind, rising from the bottom edge */
+.cover-phones .cp {
+  position: absolute; left: 50%; top: 15%; height: 96%; aspect-ratio: 400 / 864;
+  padding: .55%; border-radius: clamp(14px, 2.2vw, 24px);
+  background: linear-gradient(145deg, #2b2224, #0f0a0b);
+  box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 255, 255, .12);
+  translate: -50% 0;
+  transition: translate .8s var(--ease), rotate .8s var(--ease), scale .8s var(--ease), top .8s var(--ease);
+}
+.cover-phones .cp img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: inherit; border-radius: clamp(11px, 1.8vw, 20px); }
+.cover-phones .cp-c { z-index: 3; top: 11%; }
+.cover-phones .cp-l { z-index: 1; translate: -122% 0; rotate: -7deg; scale: .9; }
+.cover-phones .cp-r { z-index: 2; translate: 22% 0; rotate: 7deg; scale: .9; }
+.project:hover .cover-phones .cp-c { top: 7%; }
+.project:hover .cover-phones .cp-l { translate: -136% 0; rotate: -11deg; }
+.project:hover .cover-phones .cp-r { translate: 36% 0; rotate: 11deg; }
 
-/* AMG Coffee: illustration centred, beans along the bottom */
-.cover-coffee { background: radial-gradient(circle at 50% 35%, #c49a7d 0%, #9c6f57 55%, #6e4635 100%); }
-.cover-coffee .beans { position: absolute; left: 0; bottom: 0; width: 100%; height: 40%; object-fit: cover; object-position: 50% 100%; }
-.cover-coffee .machine { position: absolute; left: 50%; top: 8%; width: auto; height: 70%; object-fit: contain; transform: translateX(-50%); filter: drop-shadow(0 16px 20px rgba(40, 15, 5, .45)); }
-.project:hover .cover-coffee .machine { scale: 1.06; }
-.project:hover .cover-coffee .beans { scale: 1.03; }
+.cover-sbux { background: radial-gradient(70% 80% at 50% 25%, #2d7a5c 0%, #00704a 35%, #1d3932 100%); }
+.cover-sbux::before { content: ''; position: absolute; left: 50%; top: 18%; width: 62%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; border: 1.5px solid rgba(203, 162, 88, .55); }
+.cover-biryani2 { background: radial-gradient(65% 75% at 50% 30%, #e0a030 0%, #b8452a 40%, #7c1f1a 80%, #5c1410 100%); }
+.cover-biryani2::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 15% 85%, rgba(255, 220, 150, .25), transparent 40%); }
+
+/* Browser mockups (websites): main window plus an overlapping second page */
+.cover-browsers .cb {
+  position: absolute; border-radius: 10px; overflow: hidden; background: #1b1416;
+  box-shadow: 0 26px 50px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .1);
+  transition: translate .8s var(--ease), rotate .8s var(--ease), scale .8s var(--ease);
+}
+.cover-browsers .cb img { width: 100%; height: auto; }
+.cb-bar { height: clamp(14px, 1.5vw, 20px); display: flex; align-items: center; gap: 4px; padding: 0 8px; background: #2a2023; }
+.cb-bar i { width: 6px; height: 6px; border-radius: 50%; background: #ff5f57; flex: none; }
+.cb-bar i:nth-child(2) { background: #febc2e; }
+.cb-bar i:nth-child(3) { background: #28c840; }
+.cb-bar span { margin: 0 auto; padding-right: 26px; font-size: .55rem; color: rgba(255, 255, 255, .55); white-space: nowrap; overflow: hidden; }
+.cover-browsers .cb-main { left: 7%; top: 18%; width: 74%; z-index: 1; }
+.cover-browsers .cb-sub { right: 5%; top: 50%; width: 46%; z-index: 2; }
+.project:hover .cover-browsers .cb-main { translate: -2% -3%; }
+.project:hover .cover-browsers .cb-sub { translate: 2% -6%; rotate: -2deg; scale: 1.03; }
+
+.cover-amg { background: radial-gradient(60% 70% at 70% 20%, rgba(233, 165, 90, .45), transparent 70%), linear-gradient(160deg, #2c2218, #12100e 70%); }
+.cover-dk { background: radial-gradient(55% 60% at 20% 15%, #fff1f5 0%, transparent 60%), radial-gradient(50% 55% at 85% 90%, #f4a43a 0%, transparent 60%), linear-gradient(140deg, #ffc2d4, #e8457a); }
+.cover-dk .cb-bar { background: #fff; }
+.cover-dk .cb-bar span { color: #8a5a6c; }
+.cover-dk .cb { background: #fff9f4; }
 
 .project-body { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 2.25rem 2.5rem; }
 .project.is-flipped .project-cover { order: 2; }
@@ -541,6 +580,9 @@ html.js .projects-grid .project.is-entering { opacity: 0; transform: scale(.94) 
   .projects-grid { --cover-h: clamp(200px, 58vw, 280px); }
 }
 @media (max-width: 575.98px) {
+  .cover-tag { left: 10px; top: 10px; font-size: .6rem; padding: .22rem .55rem; gap: .35rem; }
+  .cover-tag .figma-ic { width: 6px; height: 9px; }
+  .cb-bar span { font-size: .45rem; }
   .project-body { padding: 1.2rem 1.2rem 1.3rem; }
   .project-body h3 { font-size: 1.2rem; }
   .project { border-radius: 20px; }
