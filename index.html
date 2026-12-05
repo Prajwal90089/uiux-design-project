@@ -27,14 +27,12 @@
   <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 
-  <!-- Decide before first paint whether the intro plays (once per session, never with reduced motion) -->
+  <!-- Decide before first paint whether the intro plays (on every load, except with reduced motion) -->
   <script>
     (function () {
       document.documentElement.classList.add('js');
-      var seen = false;
-      try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!seen && !reduce) document.documentElement.classList.add('intro-active');
+      if (!reduce) document.documentElement.classList.add('intro-active');
     })();
   </script>
 
@@ -56,16 +54,15 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- ============ INTRO: logo draw → signature → logo flies to navbar + curtain lift ============ -->
+<!-- ============ INTRO: logo draw → tagline handwritten at the bottom → logo flies to navbar + curtain lift ============ -->
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro-curtain"></div>
   <div class="intro-stage">
     <svg class="intro-logo" id="introLogo" viewBox="-6 -6 364 514" xmlns="http://www.w3.org/2000/svg">
       <polygon class="intro-logo-shape" points="0,415 0,120 217,0 352,78 352,146 207,231 352,311 352,378 141,502 141,421 279,345 141,268 141,196 284,111 217,74 69,155 69,456"/>
     </svg>
-    <div class="intro-signature" id="introSignature"><span>Bhoomika Shivappa</span></div>
-    <div class="intro-role" id="introRole">UI/UX Designer</div>
   </div>
+  <div class="intro-tagline"><span id="introTagline">A Collaborative Project Initiative</span></div>
   <button type="button" class="intro-skip" id="introSkip">Skip intro <i class="bi bi-chevron-right"></i></button>
 </div>
 

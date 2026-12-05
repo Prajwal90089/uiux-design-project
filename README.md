@@ -38,14 +38,14 @@ robots.txt, sitemap.xml SEO files
 | Logo cream / red | `#FDE9D0` / `#7D0818` |
 | Headings | Lora |
 | Body | DM Sans |
-| Signature | Mrs Saint Delafield |
+| Intro tagline (script) | Mrs Saint Delafield |
 
 Motion: easing `cubic-bezier(0.22, 1, 0.36, 1)`, hovers 200 ms, reveals 700 ms, 90 ms stagger.
 
 ## Animation
 
-- **Intro (signature moment, ~4 s):** the B + S logo draws itself → fills cream → "Bhoomika Shivappa" is handwritten in gold → the logo flies into the navbar while the maroon curtain lifts → the hero text rises line by line.
-- Plays **once per browser session**, can be skipped (button, click or any key), and is **skipped entirely** for visitors with "reduce motion" turned on.
+- **Intro (signature moment, ~4.4 s):** the B + S logo draws itself alone in the centre → fills cream → the tagline "A Collaborative Project Initiative" is handwritten in gold at the bottom of the screen → the logo flies into the navbar while the maroon curtain lifts → the hero text rises line by line.
+- Plays **on every page load**, can be skipped (button, click or any key), and is **skipped entirely** for visitors with "reduce motion" turned on.
 - The page loads behind the intro, so search engines and speed scores are unaffected.
 - Elsewhere: scroll reveals, sliding nav indicator, scroll progress bar, frosted navbar, hero device tilt, magnetic buttons, card hover lifts, project "View" chip, floating form labels, animated FAQ, back-to-top button.
 
@@ -53,7 +53,7 @@ Motion: easing `cubic-bezier(0.22, 1, 0.36, 1)`, hovers 200 ms, reveals 700 ms, 
 
 - [ ] **Contact form delivery:** create a free form at [Formspree](https://formspree.io) and paste the endpoint into `CONFIG.contactEndpoint` in `js/main.js`. Until then the form opens the visitor's email app with the message filled in.
 - [ ] **Newsletter:** same, via `CONFIG.newsletterEndpoint` (or remove the Subscribe box).
-- [ ] **Real signature:** the intro uses a script font as a placeholder. Replace it with Bhoomika's traced signature as an SVG path for a one-of-a-kind intro.
+- [ ] **Hand-lettered tagline (optional):** the intro tagline uses a script font. It can be replaced with a hand-lettered SVG version.
 - [ ] **Case-study pages:** the "Read case study" links currently go to the contact section.
 - [ ] **Résumé PDF:** add one and a "Download résumé" button for recruiters.
 - [ ] **Domain:** if a custom domain is used, update the URLs in `index.html` (canonical, Open Graph, JSON-LD), `robots.txt` and `sitemap.xml`.

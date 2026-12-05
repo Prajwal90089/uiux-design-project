@@ -33,7 +33,7 @@
     });
   }
 
-  /* ---------- Intro: logo draw → signature → logo flies to navbar + curtain lift ---------- */
+  /* ---------- Intro: logo draw → tagline handwritten at the bottom → logo flies to navbar + curtain lift ---------- */
   function runIntro() {
     var intro = document.getElementById('intro');
     if (!root.classList.contains('intro-active') || !intro) { startHero(); return; }
@@ -42,7 +42,6 @@
     function finish() {
       if (finished) return;
       finished = true;
-      try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
       root.classList.remove('intro-active');
       intro.remove();
       startHero();
@@ -53,15 +52,14 @@
 
     var logo = document.getElementById('introLogo');
     var shape = logo.querySelector('.intro-logo-shape');
-    var signature = document.getElementById('introSignature');
-    var role = document.getElementById('introRole');
+    var tagline = document.getElementById('introTagline');
     var curtain = intro.querySelector('.intro-curtain');
     var navLogo = document.getElementById('navLogo');
     var skip = document.getElementById('introSkip');
 
     var length = shape.getTotalLength ? shape.getTotalLength() : 2400;
     gsap.set(shape, { strokeDasharray: length, strokeDashoffset: length });
-    gsap.set(signature, { clipPath: 'inset(-40% 110% -40% -10%)' });
+    gsap.set(tagline, { clipPath: 'inset(-40% 110% -40% -10%)' });
 
     function flyTarget() {
       var from = logo.getBoundingClientRect();
@@ -79,17 +77,16 @@
     tl.to(shape, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 0.2)
       .to(shape, { fillOpacity: 1, duration: 0.35, ease: 'power1.out' }, 1.4)
       .to(logo, { filter: 'drop-shadow(0 0 18px rgba(242,184,75,.45))', duration: 0.35 }, 1.4)
-      .to(signature, { clipPath: 'inset(-40% -10% -40% -10%)', duration: 1.2, ease: 'power1.inOut' }, 1.7)
-      .to(role, { opacity: 1, duration: 0.4 }, 2.6)
-      .to([signature, role], { opacity: 0, y: -10, duration: 0.3, ease: 'power1.in' }, 3.1)
+      .to(tagline, { clipPath: 'inset(-40% -10% -40% -10%)', duration: 1.4, ease: 'power1.inOut' }, 1.7)
+      .to(tagline, { opacity: 0, y: 10, duration: 0.3, ease: 'power1.in' }, 3.4)
       .add(function () {
         var t = flyTarget();
         gsap.to(logo, { x: t.x, y: t.y, scale: t.scale, filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))', duration: 0.8, ease: 'power3.inOut' });
-      }, 3.2)
-      .to(shape, { strokeOpacity: 0, duration: 0.3 }, 3.3)
-      .to(curtain, { yPercent: -100, duration: 0.8, ease: 'power3.inOut' }, 3.3)
-      .to(skip, { opacity: 0, duration: 0.2 }, 3.2)
-      .to({}, { duration: 0.75 }, 3.3); // let the logo land before swapping in the real navbar logo
+      }, 3.5)
+      .to(shape, { strokeOpacity: 0, duration: 0.3 }, 3.6)
+      .to(curtain, { yPercent: -100, duration: 0.8, ease: 'power3.inOut' }, 3.6)
+      .to(skip, { opacity: 0, duration: 0.2 }, 3.5)
+      .to({}, { duration: 0.75 }, 3.6); // let the logo land before swapping in the real navbar logo
 
     function skipIntro() {
       if (finished) return;
@@ -104,7 +101,7 @@
     });
     intro.addEventListener('click', function (e) { if (e.target !== skip) skipIntro(); });
 
-    // Wait (briefly) for the signature font so the handwriting doesn't swap mid-stroke
+    // Wait (briefly) for the script font so the handwriting doesn't swap mid-stroke
     var started = false;
     function start() { if (!started) { started = true; tl.play(); } }
     if (document.fonts && document.fonts.load) {
