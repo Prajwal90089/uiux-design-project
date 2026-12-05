@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,400;0,500;0,600;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
   <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/style.css?v=3" rel="stylesheet">
+  <link href="css/style.css?v=4" rel="stylesheet">
 
   <!-- Decide before first paint whether the intro plays (on every load, except with reduced motion) -->
   <script>
@@ -77,10 +77,10 @@
     <ul class="nav-links d-none d-lg-flex" id="navLinks">
       <li><a href="#home" class="active">Home</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#collaborator">Collaborator</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#team">Team</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li class="nav-indicator" id="navIndicator" aria-hidden="true"></li>
@@ -103,10 +103,10 @@
     <ul class="mobile-links">
       <li><a href="#home">Home</a></li>
       <li><a href="#about">About</a></li>
+      <li><a href="#collaborator">Collaborator</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#services">Services</a></li>
-      <li><a href="#team">Team</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
@@ -174,8 +174,42 @@
     </div>
   </section>
 
+  <!-- ============ ABOUT THE COLLABORATOR ============ -->
+  <section class="section section-dark" id="collaborator">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-7 order-2 order-lg-1">
+          <p class="eyebrow" data-reveal>About the collaborator</p>
+          <h2 class="section-title" data-reveal>Design meets<br>engineering.</h2>
+          <div class="about-copy" data-reveal>
+            <p>This portfolio is <strong>a collaborative project initiative</strong>. I design the experience, and <strong>Prajwal A</strong> engineers it.</p>
+            <p>Prajwal is a <strong>software engineer at PES Shimoga</strong>, working across <strong>data engineering</strong>, <strong>AI-powered full-stack development</strong> and <strong>SEO</strong>. He turns Figma designs into fast, working websites, builds the forms and integrations behind them, and makes sure they can be found on Google.</p>
+            <p>Together we can take a project from research to launch: you get the UI/UX, the code and the search visibility from one team.</p>
+          </div>
+          <div class="row g-3 mt-2">
+            <div class="col-6" data-reveal><div class="fact-card"><h3>Software Engineer</h3><p>PES Shimoga</p></div></div>
+            <div class="col-6" data-reveal><div class="fact-card"><h3>Data engineering</h3><p>Pipelines and analytics</p></div></div>
+            <div class="col-6" data-reveal><div class="fact-card"><h3>AI full-stack</h3><p>Web apps and AI features</p></div></div>
+            <div class="col-6" data-reveal><div class="fact-card"><h3>SEO</h3><p>Getting found on Google</p></div></div>
+          </div>
+          <div class="flow flow-left" data-reveal>
+            <span>Research</span><i class="bi bi-arrow-right"></i><span>Design</span><i class="bi bi-arrow-right"></i><span>Build</span><i class="bi bi-arrow-right"></i><span>Launch &amp; SEO</span>
+          </div>
+        </div>
+        <div class="col-lg-5 order-1 order-lg-2">
+          <div data-reveal="mask">
+            <div class="photo-frame photo-frame-right">
+              <img src="assets/img/prajwal.webp" alt="Portrait of Prajwal A" width="700" height="700" loading="lazy">
+            </div>
+          </div>
+          <p class="photo-caption" data-reveal><strong>Prajwal A</strong> · Software Engineer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ SKILLS ============ -->
-  <section class="section pt-0" id="skills">
+  <section class="section" id="skills">
     <div class="container">
       <div class="panel">
         <p class="eyebrow" data-reveal>Skills</p>
@@ -266,42 +300,6 @@
         <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-code-slash"></i></span><h3>Figma to website</h3><p>Designs turned into responsive HTML, CSS and Bootstrap pages.</p></div></div>
         <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-clipboard-check"></i></span><h3>UX audit</h3><p>Heuristic reviews of existing products with clear, prioritised fixes.</p></div></div>
         <div class="col-sm-6 col-lg-4" data-reveal><div class="service-card"><span class="icon-tile"><i class="bi bi-rocket-takeoff"></i></span><h3>Full builds with a partner</h3><p>Development, AI features and SEO delivered together with Prajwal A.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ TEAM / COLLABORATION ============ -->
-  <section class="section section-dark" id="team">
-    <div class="container">
-      <div class="text-center mx-auto" style="max-width:640px">
-        <p class="eyebrow" data-reveal>Collaboration</p>
-        <h2 class="section-title" data-reveal>Design meets engineering</h2>
-        <p class="section-sub on-dark" data-reveal>For projects that need more than design, I partner with a software engineer, so you get research, UI, code, AI features and SEO from one team.</p>
-      </div>
-      <div class="row g-4 mt-3 justify-content-center team-row">
-        <div class="col-md-6 col-lg-5" data-reveal="left">
-          <div class="team-card">
-            <img src="assets/img/bhoomika.webp" alt="Bhoomika Shivappa" width="120" height="120" loading="lazy">
-            <div>
-              <h3>Bhoomika Shivappa</h3>
-              <p class="team-role">UI/UX Designer</p>
-              <ul class="tag-list tag-list-sm"><li>User research</li><li>Figma</li><li>Prototyping</li><li>HTML / CSS / Bootstrap</li></ul>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-5" data-reveal="right">
-          <div class="team-card">
-            <img src="assets/img/prajwal.webp" alt="Prajwal A" width="120" height="120" loading="lazy">
-            <div>
-              <h3>Prajwal A</h3>
-              <p class="team-role">Software Engineer · PES Shimoga</p>
-              <ul class="tag-list tag-list-sm"><li>Data engineering</li><li>AI full-stack</li><li>SEO</li></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="flow" data-reveal>
-        <span>Research</span><i class="bi bi-arrow-right"></i><span>Design</span><i class="bi bi-arrow-right"></i><span>Build</span><i class="bi bi-arrow-right"></i><span>Launch &amp; SEO</span>
       </div>
     </div>
   </section>
@@ -435,7 +433,7 @@
       </div>
       <div class="col-6 col-md-4 col-lg-2">
         <h4 class="footer-title">Explore</h4>
-        <ul class="footer-links"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li><li><a href="#faq">FAQ</a></li></ul>
+        <ul class="footer-links"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#collaborator">Collaborator</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li><li><a href="#faq">FAQ</a></li></ul>
       </div>
       <div class="col-6 col-md-4 col-lg-2">
         <h4 class="footer-title">Services</h4>
@@ -463,6 +461,6 @@
 
 <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 <script src="vendor/gsap/gsap.min.js" defer></script>
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>

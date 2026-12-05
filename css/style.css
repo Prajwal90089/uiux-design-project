@@ -202,6 +202,12 @@ body.hero-in .underline-stroke path { stroke-dashoffset: 0; transition: stroke-d
 .fact-card h3 { font-size: 1.15rem; margin: 0 0 .2rem; }
 .fact-card p { margin: 0; font-size: .85rem; color: var(--text-muted); }
 
+.photo-frame-right { margin-left: auto; }
+.photo-frame-right img { object-position: 50% 30%; }
+.photo-caption { text-align: right; max-width: 360px; margin: .9rem 0 0 auto; color: var(--text-muted); font-size: .9rem; }
+.photo-caption strong { color: var(--text); }
+.section-dark .fact-card { background: var(--maroon); }
+
 /* ---------- Panels & cards ---------- */
 .panel {
   background: var(--maroon-raised); border: 1px solid var(--line);
@@ -291,6 +297,7 @@ body.hero-in .underline-stroke path { stroke-dashoffset: 0; transition: stroke-d
   margin: 3rem auto 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .75rem 1rem;
   color: var(--text-muted); font-size: .9rem;
 }
+.flow-left { justify-content: flex-start; margin-top: 2rem; }
 .flow span { border: 1px solid var(--line); border-radius: 999px; padding: .4rem 1rem; color: var(--text); }
 .flow i { color: var(--gold); }
 
@@ -456,6 +463,8 @@ html.intro-active .intro {
   .hero { padding: 130px 0 70px; }
   .hero-visual img { max-width: 420px; }
   .photo-frame { max-width: 300px; }
+  .photo-frame-right { margin-left: 0; }
+  .photo-caption { text-align: left; margin-left: 0; }
 }
 @media (max-width: 575.98px) {
   .team-card { flex-direction: column; text-align: center; }
