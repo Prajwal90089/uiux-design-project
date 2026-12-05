@@ -324,6 +324,13 @@
       countEl.classList.remove('bump'); void countEl.offsetWidth; countEl.classList.add('bump');
     }
 
+    // Alternate poster side on every visible row
+    function flipRows() {
+      var n = 0;
+      cards.forEach(function (c) { if (!c.hidden) { c.classList.toggle('is-flipped', n % 2 === 1); n++; } });
+    }
+    flipRows();
+
     var busy = null;
     function applyFilter(filter) {
       var show = cards.filter(function (c) { return filter === 'all' || c.dataset.category.split(' ').indexOf(filter) !== -1; });
@@ -333,10 +340,12 @@
       busy = setTimeout(function () {
         leaving.forEach(function (c) { c.hidden = true; c.classList.remove('is-leaving'); });
         grid.classList.toggle('is-filtered', filter !== 'all');
+        var entering = show.filter(function (c) { return c.hidden; });
+        show.forEach(function (c) { c.hidden = false; });
+        flipRows();
         show.forEach(function (c, i) {
           c.classList.add('is-visible');
-          if (c.hidden) {
-            c.hidden = false;
+          if (entering.indexOf(c) !== -1) {
             c.classList.add('is-entering');
             c.style.transitionDelay = (i * 70) + 'ms';
             requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.remove('is-entering'); }); });

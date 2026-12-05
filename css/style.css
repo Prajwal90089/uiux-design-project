@@ -446,15 +446,12 @@ html.js .collab-connector.is-visible .connector-badge { transform: none; transit
 .projects-count span.bump { animation: bump .45s var(--ease); }
 @keyframes bump { 0% { transform: translateY(8px); opacity: 0; } 100% { transform: none; opacity: 1; } }
 
-/* Bento grid: wide + narrow, then narrow + wide */
-.projects-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.5rem; --cover-h: clamp(240px, 25vw, 330px); }
-.project { grid-column: span 5; }
-.project-wide { grid-column: span 7; }
-.projects-grid.is-filtered .project { grid-column: span 6; }
+/* Alternating rows: poster on one side, details on the other, flipping each row (JS sets .is-flipped) */
+.projects-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; --cover-h: clamp(280px, 27vw, 360px); }
 
 /* Dark glass card */
 .project {
-  position: relative; display: flex; flex-direction: column;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch;
   background: linear-gradient(180deg, rgba(255, 243, 226, .06), rgba(255, 243, 226, .02));
   border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
   transition: transform .45s var(--ease), border-color .45s, box-shadow .45s var(--ease), opacity .3s ease;
@@ -463,7 +460,7 @@ html.js .collab-connector.is-visible .connector-badge { transform: none; transit
 
 /* Poster: every cover is the artwork inside a rounded frame on a dark, project-tinted mat */
 .project-cover {
-  position: relative; height: var(--cover-h); overflow: hidden; padding: 14px;
+  position: relative; min-height: var(--cover-h); overflow: hidden; padding: 14px;
   background:
     radial-gradient(80% 90% at 50% 0%, color-mix(in srgb, var(--tint, #841a22) 55%, transparent), transparent 75%),
     color-mix(in srgb, var(--tint, #841a22) 22%, #2a0a0d);
@@ -489,9 +486,10 @@ html.js .collab-connector.is-visible .connector-badge { transform: none; transit
 .project:hover .cover-coffee .machine { scale: 1.06; }
 .project:hover .cover-coffee .beans { scale: 1.03; }
 
-.project-body { position: relative; flex: 1; display: flex; flex-direction: column; padding: 1.3rem 1.6rem 1.5rem; }
+.project-body { position: relative; display: flex; flex-direction: column; justify-content: center; padding: 2.25rem 2.5rem; }
+.project.is-flipped .project-cover { order: 2; }
 .project-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.project-num { font-family: var(--font-serif); font-size: 1.05rem; color: var(--gold); }
+.project-num { font-family: var(--font-serif); font-size: 2.4rem; line-height: 1; color: var(--gold); }
 .chip-list { list-style: none; padding: 0; margin: 0; display: flex; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
 .chip-list li { background: rgba(242, 184, 75, .12); color: var(--gold-soft); border-radius: 999px; padding: .2rem .7rem; font-size: .72rem; font-weight: 700; }
 .project-body h3 { font-size: 1.4rem; color: var(--text); margin: .85rem 0 .5rem; }
@@ -532,13 +530,15 @@ html.js .projects-grid .project.is-leaving,
 html.js .projects-grid .project.is-entering { opacity: 0; transform: scale(.94) translateY(16px); transition: opacity .28s ease, transform .4s var(--ease); }
 
 @media (max-width: 991.98px) {
-  .projects-grid { gap: 1.25rem; --cover-h: clamp(210px, 30vw, 280px); }
-  .project, .project-wide, .projects-grid.is-filtered .project { grid-column: span 6; }
+  .projects-grid { gap: 1.5rem; --cover-h: clamp(240px, 42vw, 340px); }
+  .project { grid-template-columns: 1fr; }
+  .project.is-flipped .project-cover { order: 0; }
+  .project-body { padding: 1.6rem 1.8rem 1.8rem; }
+  .project-num { font-size: 1.8rem; }
   .projects-tools { align-items: flex-start; width: 100%; }
 }
 @media (max-width: 767.98px) {
-  .project, .project-wide, .projects-grid.is-filtered .project { grid-column: 1 / -1; }
-  .projects-grid { --cover-h: clamp(190px, 56vw, 260px); }
+  .projects-grid { --cover-h: clamp(200px, 58vw, 280px); }
 }
 @media (max-width: 575.98px) {
   .project-body { padding: 1.2rem 1.2rem 1.3rem; }
