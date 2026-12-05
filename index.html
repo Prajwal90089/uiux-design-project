@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,400;0,500;0,600;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
   <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/style.css?v=11" rel="stylesheet">
+  <link href="css/style.css?v=12" rel="stylesheet">
 
   <!-- Decide before first paint whether the intro plays (on every load, except with reduced motion) -->
   <script>
@@ -280,9 +280,10 @@
           <div class="project-body">
             <div class="project-meta"><span class="project-num">01</span><ul class="chip-list"><li>UX research</li><li>Mobile app</li></ul></div>
             <h3>Starbucks — Heuristic Evaluation</h3>
-            <p>An audit of the Starbucks app against Nielsen’s usability heuristics, with the problems I found and redesign suggestions.</p>
+            <p>An audit of a coffee-ordering journey against Nielsen’s usability heuristics, turned into three concept screens.</p>
             <div class="project-foot">
-              <a href="#contact" class="text-link stretched-link">Read case study</a>
+              <a href="#case-starbucks" class="text-link stretched-link" data-open-case="starbucks" data-tab="case">Read case study</a>
+              <a href="#case-starbucks" class="figma-link" data-open-case="starbucks" data-tab="template"><svg class="figma-ic" aria-hidden="true"><use href="#figma-logo"/></svg>Figma template</a>
               <span class="arrow-btn" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
             </div>
           </div>
@@ -297,7 +298,8 @@
             <h3>Biryani Aura</h3>
             <p>A restaurant brand experience designed to make browsing the menu and placing an order quick and appetising.</p>
             <div class="project-foot">
-              <a href="#contact" class="text-link stretched-link">Read case study</a>
+              <a href="#case-biryani" class="text-link stretched-link" data-open-case="biryani" data-tab="case">Read case study</a>
+              <a href="#case-biryani" class="figma-link" data-open-case="biryani" data-tab="template"><svg class="figma-ic" aria-hidden="true"><use href="#figma-logo"/></svg>Figma template</a>
               <span class="arrow-btn" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
             </div>
           </div>
@@ -310,9 +312,10 @@
           <div class="project-body">
             <div class="project-meta"><span class="project-num">03</span><ul class="chip-list"><li>UI design</li><li>Café brand</li></ul></div>
             <h3>AMG Coffee</h3>
-            <p>A warm, illustrated café experience with a hand-drawn visual style that sets it apart from typical coffee brands.</p>
+            <p>A dark, warm café website where the menu is the order form, with a three-step checkout from cart to UPI payment.</p>
             <div class="project-foot">
-              <a href="#contact" class="text-link stretched-link">Read case study</a>
+              <a href="#case-amg" class="text-link stretched-link" data-open-case="amg" data-tab="case">Read case study</a>
+              <a href="#case-amg" class="figma-link" data-open-case="amg" data-tab="template"><svg class="figma-ic" aria-hidden="true"><use href="#figma-logo"/></svg>Figma template</a>
               <span class="arrow-btn" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
             </div>
           </div>
@@ -327,13 +330,14 @@
             <h3>Dot &amp; Key — Skincare Store</h3>
             <p>A shopping experience for a skincare brand, focused on clear product display and an easy checkout.</p>
             <div class="project-foot">
-              <a href="#contact" class="text-link stretched-link">Read case study</a>
+              <a href="#case-dotkey" class="text-link stretched-link" data-open-case="dotkey" data-tab="case">Read case study</a>
+              <a href="#case-dotkey" class="figma-link" data-open-case="dotkey" data-tab="template"><svg class="figma-ic" aria-hidden="true"><use href="#figma-logo"/></svg>Figma template</a>
               <span class="arrow-btn" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
             </div>
           </div>
         </article>
       </div>
-      <p class="disclaimer" data-reveal>Starbucks and Dot &amp; Key are self-initiated concept projects and are not affiliated with those brands. Full case studies are coming soon; ask me for a walkthrough.</p>
+      <p class="disclaimer" data-reveal>Starbucks and Dot &amp; Key are self-initiated concept projects and are not affiliated with those brands. Open any project to view its Figma screens and read the case study.</p>
     </div>
   </section>
 
@@ -509,10 +513,76 @@
   </div>
 </footer>
 
+<!-- ============ CASE-STUDY VIEWER: intro (logo → slogan → Figma badge) → Figma template screens + case study ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="figma-logo" viewBox="0 0 38 57">
+    <path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+    <path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+    <path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+    <path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+    <path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+  </symbol>
+</svg>
+
+<div class="cv" id="caseViewer" role="dialog" aria-modal="true" aria-labelledby="cvTitle" hidden>
+  <div class="cv-intro" aria-hidden="true">
+    <div class="cv-curtain"></div>
+    <svg class="cv-logo" viewBox="-6 -6 364 514" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="cv-logo-shape" points="0,415 0,120 217,0 352,78 352,146 207,231 352,311 352,378 141,502 141,421 279,345 141,268 141,196 284,111 217,74 69,155 69,456"/>
+    </svg>
+    <p class="cv-slogan"><span>A Collaborative Project Initiative</span></p>
+    <div class="cv-figma">
+      <svg class="cv-figma-mark" viewBox="0 0 38 57">
+        <path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+        <path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+        <path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+        <path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+        <path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+      </svg>
+      <span class="cv-figma-text"><small>Figma template</small><strong class="cv-figma-name">Project</strong></span>
+    </div>
+    <p class="cv-hint">Click to skip</p>
+  </div>
+
+  <div class="cv-shell">
+    <header class="cv-bar">
+      <div class="cv-brand">
+        <img src="assets/logo/logo-cream.svg" alt="" width="18" height="26">
+        <div><small class="cv-num">Case 01</small><strong id="cvTitle">Project</strong></div>
+      </div>
+      <div class="cv-tabs" role="tablist" aria-label="Case study views">
+        <span class="cv-tab-pill" aria-hidden="true"></span>
+        <button type="button" role="tab" id="cvTabTemplate" aria-controls="cvTemplate" aria-selected="true" data-tab="template"><svg class="figma-ic" aria-hidden="true"><use href="#figma-logo"/></svg>Figma template</button>
+        <button type="button" role="tab" id="cvTabCase" aria-controls="cvCase" aria-selected="false" tabindex="-1" data-tab="case"><i class="bi bi-journal-text" aria-hidden="true"></i>Case study</button>
+      </div>
+      <button type="button" class="cv-close" aria-label="Close case study"><i class="bi bi-x-lg"></i></button>
+    </header>
+
+    <div class="cv-scroll">
+      <section class="cv-panel cv-template" id="cvTemplate" role="tabpanel" aria-labelledby="cvTabTemplate">
+        <div class="cv-stage" tabindex="0" aria-roledescription="carousel" aria-label="Figma screens. Use the left and right arrow keys to browse.">
+          <div class="cv-track"></div>
+          <button type="button" class="cv-nav cv-prev" aria-label="Previous screen"><i class="bi bi-arrow-left"></i></button>
+          <button type="button" class="cv-nav cv-next" aria-label="Next screen"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="cv-caption" aria-live="polite">
+          <span class="cv-count"><b>01</b> / 08</span>
+          <span class="cv-cap-text"></span>
+        </div>
+        <div class="cv-thumbs" role="group" aria-label="All screens"></div>
+        <p class="cv-concept"></p>
+      </section>
+      <section class="cv-panel cv-case" id="cvCase" role="tabpanel" aria-labelledby="cvTabCase" hidden></section>
+    </div>
+  </div>
+</div>
+
 <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
 <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
 <script src="vendor/gsap/gsap.min.js" defer></script>
-<script src="js/main.js?v=11" defer></script>
+<script src="js/cases.js?v=12" defer></script>
+<script src="js/main.js?v=12" defer></script>
+<script src="js/case-viewer.js?v=12" defer></script>
 </body>
 </html>
