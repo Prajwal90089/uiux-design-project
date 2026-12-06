@@ -101,11 +101,11 @@
     });
     intro.addEventListener('click', function (e) { if (e.target !== skip) skipIntro(); });
 
-    // Wait (briefly) for the script font so the handwriting doesn't swap mid-stroke
+    // Wait (briefly) for the tagline font so the text doesn't swap mid-reveal
     var started = false;
     function start() { if (!started) { started = true; tl.play(); } }
     if (document.fonts && document.fonts.load) {
-      document.fonts.load('64px "Mrs Saint Delafield"').then(start, start);
+      document.fonts.load('500 40px "Cormorant Garamond"').then(start, start);
       setTimeout(start, 1200);
     } else {
       start();
