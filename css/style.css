@@ -216,7 +216,7 @@ html.js body .hero-visual.hv-wait.hv-show { display: block; animation: deviceIn 
 body.hero-in .underline-stroke path { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease) 1.05s; }
 
 /* ---------- About & Collaborator ---------- */
-.about-copy p { color: var(--text-muted); font-size: 1.02rem; }
+.about-copy p { color: var(--text-muted); font-size: 1.02rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .about-copy strong {
   color: var(--text); font-weight: 700;
   background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 1.5px no-repeat;
