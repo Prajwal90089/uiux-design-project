@@ -118,10 +118,10 @@
 
     var tl = gsap.timeline({ paused: true, onComplete: finish });
 
-    // Built once the font is ready. Handwriting pace: each letter takes about 0.09 s,
+    // Built once the font is ready. Handwriting pace: each letter takes about 0.065 s,
     // with a short pause between words and a brief rest between the two lines.
     function build() {
-      var WRITE = 1.5, PER = 0.09, STROKE = 0.2, WORD_PAUSE = 0.12, LINE_PAUSE = 0.5;
+      var WRITE = 1.2, PER = 0.065, STROKE = 0.16, WORD_PAUSE = 0.08, LINE_PAUSE = 0.35;
       var t = WRITE;
 
       tl.to(shape, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 0.2)

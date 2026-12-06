@@ -153,7 +153,18 @@ html.intro-active #navLogo { opacity: 0; }
   display: flex; align-items: center;
   padding: calc(76px + 3vh) 0 4vh;
   border-bottom: 1px solid var(--line);
+  position: relative;
 }
+/* Scroll cue: shown on phones and tablets only, pinned to the bottom of the banner */
+.hero-scroll {
+  display: none; position: absolute; left: 50%; bottom: 22px; translate: -50% 0;
+  flex-direction: column; align-items: center; gap: .15rem;
+  color: var(--text-muted); text-decoration: none; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase;
+}
+.hero-scroll i { font-size: 1.05rem; color: var(--gold); animation: cueBob 1.8s var(--ease) infinite; }
+.hero-scroll:hover { color: var(--gold); }
+@keyframes cueBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+@media (min-width: 992px) { .hero-scroll { display: none !important; } }
 .hero > .container { width: 100%; }
 .status-pill {
   display: inline-flex; align-items: center; gap: .55rem;
@@ -196,10 +207,11 @@ body.hero-in .hero-anim, html.js body.hero-in .hero-title .hero-anim {
   transition-delay: calc(var(--i, 0) * 110ms);
 }
 /* Phones/tablets: device image waits until the visitor scrolls, then uses the scroll-reveal motion */
-html.js body .hero-visual.hv-wait { opacity: 0; transform: translateY(calc(var(--rise) * 1.6)) scale(.96); transition: none; }
-html.js body .hero-visual.hv-wait.hv-show {
-  opacity: 1; transform: none;
-  transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease);
+html.js body .hero-visual.hv-wait { display: none; }
+html.js body .hero-visual.hv-wait.hv-show { display: block; animation: deviceIn var(--dur-reveal) var(--ease) both; }
+@keyframes deviceIn {
+  from { opacity: 0; transform: translateY(calc(var(--rise) * 1.6)) scale(.96); }
+  to { opacity: 1; transform: none; }
 }
 body.hero-in .underline-stroke path { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease) 1.05s; }
 
@@ -1407,7 +1419,10 @@ html.cv-open, html.cv-open body { overflow: hidden; }
 /* ---------- Responsive ---------- */
 @media (max-width: 991.98px) {
   .section { padding: 80px 0; }
-  .hero { padding: calc(76px + 4vh) 0 6vh; align-items: flex-start; }
+  .hero { padding: calc(76px + 3vh) 0 12vh; align-items: center; }
+  .hero-lead { font-size: 1.02rem; line-height: 1.8; max-width: none; margin-bottom: 2.2rem; }
+  .hero-title { line-height: 1.12; }
+  .hero-scroll { display: flex; }
   .hero-visual img { max-width: min(420px, 100%); max-height: 46vh; }
 }
 @media (max-width: 575.98px) {
