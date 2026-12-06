@@ -22,7 +22,7 @@
   /* Type */
   --font-serif: 'Lora', Georgia, serif;
   --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-script: 'Mrs Saint Delafield', cursive;
+  --font-intro: 'Cormorant Garamond', 'Lora', Georgia, serif;
 
   /* Shape */
   --radius: 16px;
@@ -732,9 +732,9 @@ html.intro-active .intro {
   text-align: center; pointer-events: none;
 }
 .intro-tagline span {
-  display: inline-block; max-width: 92vw; padding: 0 .2em 0 .62em;
-  font-family: var(--font-sans); font-weight: 500; color: #f3ece0;
-  font-size: clamp(.8rem, 1.6vw, 1rem); line-height: 1.7; letter-spacing: .42em; text-transform: uppercase;
+  display: inline-block; max-width: 92vw; padding: 0 .3em;
+  font-family: var(--font-intro); font-weight: 500; color: var(--gold);
+  font-size: clamp(1.4rem, 5.4vw, 2.6rem); line-height: 1.25; letter-spacing: .03em;
   clip-path: inset(-40% 110% -40% -10%);
 }
 .intro-skip {
@@ -787,9 +787,9 @@ html.cv-open, html.cv-open body { overflow: hidden; }
 .cv-logo-shape { fill: var(--cream-logo); fill-opacity: 0; stroke: var(--cream-logo); stroke-width: 6; stroke-linejoin: miter; }
 .cv-slogan { position: relative; margin: 1.6rem 0 0; text-align: center; }
 .cv-slogan span {
-  display: inline-block; max-width: 92vw; padding: 0 .2em 0 .62em;
-  font-family: var(--font-sans); font-weight: 500; color: #f3ece0;
-  font-size: clamp(.8rem, 1.6vw, 1rem); line-height: 1.7; letter-spacing: .42em; text-transform: uppercase;
+  display: inline-block; max-width: 92vw; padding: 0 .3em;
+  font-family: var(--font-intro); font-weight: 500; color: var(--gold);
+  font-size: clamp(1.4rem, 5.4vw, 2.6rem); line-height: 1.25; letter-spacing: .03em;
   clip-path: inset(-40% 110% -40% -10%);
 }
 .cv-figma {
@@ -1242,7 +1242,7 @@ html.cv-open, html.cv-open body { overflow: hidden; }
 .tv .cv-curtain { background: radial-gradient(60% 50% at 50% 45%, rgba(255, 255, 255, .05), transparent 70%), #121316; }
 .tv .cv-logo-shape { fill: #f2f2ee; stroke: #f2f2ee; }
 .tv-slogan span {
-  color: #d9d9d4;
+  font-family: var(--font-sans); font-weight: 500; color: #d9d9d4; line-height: 1.7;
   font-size: clamp(.8rem, 1.6vw, 1rem); letter-spacing: .42em; text-transform: uppercase;
   padding: 0 .2em 0 .62em;
 }
@@ -1368,7 +1368,7 @@ html.cv-open, html.cv-open body { overflow: hidden; }
   .pro-toggle:focus-visible { outline: 2px solid var(--tv-accent); outline-offset: 3px; border-radius: 4px; }
 }
 @media (max-width: 575.98px) {
-  .cv-slogan span, .intro-tagline span { letter-spacing: .28em; padding-left: .48em; }
+  .tv-slogan span { letter-spacing: .28em; padding-left: .48em; }
 }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .pro-more, .pro-more::after, .pro-toggle i { transition: none; }

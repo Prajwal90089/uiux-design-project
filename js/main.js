@@ -105,7 +105,7 @@
     var started = false;
     function start() { if (!started) { started = true; tl.play(); } }
     if (document.fonts && document.fonts.load) {
-      document.fonts.load('500 16px "DM Sans"').then(start, start);
+      document.fonts.load('500 40px "Cormorant Garamond"').then(start, start);
       setTimeout(start, 1200);
     } else {
       start();
