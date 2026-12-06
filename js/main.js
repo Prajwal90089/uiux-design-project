@@ -73,9 +73,74 @@
     var navLogo = document.getElementById('navLogo');
     var skip = document.getElementById('introSkip');
 
+    var pen = document.getElementById('introPen');
     var length = shape.getTotalLength ? shape.getTotalLength() : 2400;
     gsap.set(shape, { strokeDasharray: length, strokeDashoffset: length });
-    gsap.set(tagline, { clipPath: 'inset(-40% 110% -40% -10%)' });
+
+    // Split the tagline into words (kept on one line each) and letters, so it can be "written"
+    var chars = [];
+    (function split() {
+      var words = tagline.textContent.trim().split(/\s+/);
+      tagline.textContent = '';
+      words.forEach(function (word, wi) {
+        var w = document.createElement('span');
+        w.className = 'w';
+        w.setAttribute('aria-hidden', 'true');
+        Array.prototype.forEach.call(word, function (c) {
+          var ch = document.createElement('span');
+          ch.className = 'ch';
+          ch.textContent = c;
+          w.appendChild(ch);
+          chars.push(ch);
+        });
+        tagline.appendChild(w);
+        if (wi < words.length - 1) tagline.appendChild(document.createTextNode(' '));
+      });
+    })();
+
+    /* Pencil sound: a soft, synthesised graphite scratch per letter (no audio file).
+       Browsers only allow sound after the visitor has interacted with the site, so on a
+       first visit the writing may play silently; it never blocks the animation. */
+    var audio = null;
+    function initAudio() {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      try {
+        var ctx = new AC();
+        var len = Math.floor(ctx.sampleRate * 0.25);
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var d = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (0.6 + 0.4 * Math.random());
+        audio = { ctx: ctx, noise: buf };
+        if (ctx.state === 'suspended' && ctx.resume) ctx.resume().catch(function () {});
+      } catch (err) { audio = null; }
+    }
+    function scratch(strength) {
+      if (!audio || audio.ctx.state !== 'running') return;
+      var ctx = audio.ctx, t = ctx.currentTime;
+      var src = ctx.createBufferSource();
+      src.buffer = audio.noise;
+      src.playbackRate.value = 0.8 + Math.random() * 0.5;
+      var band = ctx.createBiquadFilter();
+      band.type = 'bandpass';
+      band.frequency.value = 2600 + Math.random() * 2200;
+      band.Q.value = 0.9;
+      var high = ctx.createBiquadFilter();
+      high.type = 'highpass';
+      high.frequency.value = 1200;
+      var g = ctx.createGain();
+      var peak = 0.05 * strength;
+      var dur = 0.05 + Math.random() * 0.05;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(band); band.connect(high); high.connect(g); g.connect(ctx.destination);
+      src.start(t, Math.random() * 0.15, dur + 0.02);
+    }
+    function stopAudio() {
+      if (audio && audio.ctx.close) { audio.ctx.close().catch(function () {}); }
+      audio = null;
+    }
 
     function flyTarget() {
       var from = logo.getBoundingClientRect();
@@ -89,24 +154,55 @@
       };
     }
 
-    var tl = gsap.timeline({ paused: true, onComplete: finish });
-    tl.to(shape, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 0.2)
-      .to(shape, { fillOpacity: 1, duration: 0.35, ease: 'power1.out' }, 1.4)
-      .to(logo, { filter: 'drop-shadow(0 0 18px rgba(242,184,75,.45))', duration: 0.35 }, 1.4)
-      .to(tagline, { clipPath: 'inset(-40% -10% -40% -10%)', duration: 1.4, ease: 'power1.inOut' }, 1.7)
-      .to(tagline, { opacity: 0, y: 10, duration: 0.3, ease: 'power1.in' }, 3.4)
-      .add(function () {
-        var t = flyTarget();
-        gsap.to(logo, { x: t.x, y: t.y, scale: t.scale, filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))', duration: 0.8, ease: 'power3.inOut' });
-      }, 3.5)
-      .to(shape, { strokeOpacity: 0, duration: 0.3 }, 3.6)
-      .to(curtain, { yPercent: -100, duration: 0.8, ease: 'power3.inOut' }, 3.6)
-      .to(skip, { opacity: 0, duration: 0.2 }, 3.5)
-      .to({}, { duration: 0.75 }, 3.6); // let the logo land before swapping in the real navbar logo
+    var tl = gsap.timeline({ paused: true, onComplete: function () { stopAudio(); finish(); } });
+
+    // Built once the font is ready, so letter positions (for the pencil) are final
+    function build() {
+      var WRITE = 1.7, PER = 0.05, STROKE = 0.16;
+      var box = tagline.parentNode.getBoundingClientRect();
+      var t = WRITE;
+      var prevTop = null;
+
+      tl.to(shape, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 0.2)
+        .to(shape, { fillOpacity: 1, duration: 0.35, ease: 'power1.out' }, 1.4)
+        .to(logo, { filter: 'drop-shadow(0 0 18px rgba(242,184,75,.45))', duration: 0.35 }, 1.4);
+
+      var first = chars[0].getBoundingClientRect();
+      gsap.set(pen, { x: first.left - box.left, y: first.top - box.top + first.height * 0.72 });
+      tl.to(pen, { opacity: 1, duration: 0.25 }, WRITE - 0.25);
+
+      chars.forEach(function (ch, i) {
+        var r = ch.getBoundingClientRect();
+        var x = r.right - box.left;
+        var y = r.top - box.top + r.height * (0.62 + Math.random() * 0.14);
+        var newLine = prevTop !== null && Math.abs(r.top - prevTop) > r.height * 0.5;
+        var wordStart = ch.previousSibling === null && i > 0;
+        if (newLine) t += 0.18;           // lift the pencil to the next line
+        else if (wordStart) t += 0.07;    // tiny pause between words
+        prevTop = r.top;
+        tl.to(ch, { clipPath: 'inset(-40% -20% -40% -20%)', duration: STROKE, ease: 'none' }, t)
+          .to(pen, { x: x, y: y, duration: newLine ? 0.2 : STROKE, ease: newLine ? 'power2.inOut' : 'none' }, newLine ? t - 0.18 : t)
+          .call(scratch, [wordStart || i === 0 ? 1 : 0.75], t);
+        t += PER;
+      });
+
+      var END = t + STROKE + 0.35;  // writing finished + a short hold
+      tl.to(pen, { opacity: 0, y: '-=14', duration: 0.3, ease: 'power1.in' }, END - 0.2)
+        .to(tagline, { opacity: 0, y: 10, duration: 0.3, ease: 'power1.in' }, END)
+        .add(function () {
+          var f = flyTarget();
+          gsap.to(logo, { x: f.x, y: f.y, scale: f.scale, filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))', duration: 0.8, ease: 'power3.inOut' });
+        }, END + 0.1)
+        .to(shape, { strokeOpacity: 0, duration: 0.3 }, END + 0.2)
+        .to(curtain, { yPercent: -100, duration: 0.8, ease: 'power3.inOut' }, END + 0.2)
+        .to(skip, { opacity: 0, duration: 0.2 }, END + 0.1)
+        .to({}, { duration: 0.75 }, END + 0.2); // let the logo land before swapping in the real navbar logo
+    }
 
     function skipIntro() {
       if (finished) return;
       tl.kill();
+      stopAudio();
       gsap.to(intro, { opacity: 0, duration: 0.3, onComplete: finish });
     }
     skip.addEventListener('click', skipIntro);
@@ -119,7 +215,13 @@
 
     // Wait (briefly) for the tagline font so the text doesn't swap mid-reveal
     var started = false;
-    function start() { if (!started) { started = true; tl.play(); } }
+    function start() {
+      if (started) return;
+      started = true;
+      initAudio();
+      build();
+      tl.play();
+    }
     if (document.fonts && document.fonts.load) {
       document.fonts.load('600 40px "Dancing Script"').then(start, start);
       setTimeout(start, 1200);
