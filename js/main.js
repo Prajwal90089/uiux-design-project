@@ -73,7 +73,6 @@
     var navLogo = document.getElementById('navLogo');
     var skip = document.getElementById('introSkip');
 
-    var pen = document.getElementById('introPen');
     var length = shape.getTotalLength ? shape.getTotalLength() : 2400;
     gsap.set(shape, { strokeDasharray: length, strokeDashoffset: length });
 
@@ -156,10 +155,11 @@
 
     var tl = gsap.timeline({ paused: true, onComplete: function () { stopAudio(); finish(); } });
 
-    // Built once the font is ready, so letter positions (for the pencil) are final
+    // Built once the font is ready, so letter positions are final.
+    // Each letter is uncovered left to right with a soft scratch sound; the pace is
+    // close to slow handwriting (about 0.11 s per letter).
     function build() {
-      var WRITE = 1.7, PER = 0.05, STROKE = 0.16;
-      var box = tagline.parentNode.getBoundingClientRect();
+      var WRITE = 1.7, PER = 0.11, STROKE = 0.2;
       var t = WRITE;
       var prevTop = null;
 
@@ -167,28 +167,20 @@
         .to(shape, { fillOpacity: 1, duration: 0.35, ease: 'power1.out' }, 1.4)
         .to(logo, { filter: 'drop-shadow(0 0 18px rgba(242,184,75,.45))', duration: 0.35 }, 1.4);
 
-      var first = chars[0].getBoundingClientRect();
-      gsap.set(pen, { x: first.left - box.left, y: first.top - box.top + first.height * 0.72 });
-      tl.to(pen, { opacity: 1, duration: 0.25 }, WRITE - 0.25);
-
       chars.forEach(function (ch, i) {
         var r = ch.getBoundingClientRect();
-        var x = r.right - box.left;
-        var y = r.top - box.top + r.height * (0.62 + Math.random() * 0.14);
         var newLine = prevTop !== null && Math.abs(r.top - prevTop) > r.height * 0.5;
         var wordStart = ch.previousSibling === null && i > 0;
-        if (newLine) t += 0.18;           // lift the pencil to the next line
-        else if (wordStart) t += 0.07;    // tiny pause between words
+        if (newLine) t += 0.35;        // pause before the next line
+        else if (wordStart) t += 0.16; // short pause between words
         prevTop = r.top;
-        tl.to(ch, { clipPath: 'inset(-40% -20% -40% -20%)', duration: STROKE, ease: 'none' }, t)
-          .to(pen, { x: x, y: y, duration: newLine ? 0.2 : STROKE, ease: newLine ? 'power2.inOut' : 'none' }, newLine ? t - 0.18 : t)
+        tl.to(ch, { clipPath: 'inset(-40% -20% -40% -20%)', duration: STROKE, ease: 'power1.out' }, t)
           .call(scratch, [wordStart || i === 0 ? 1 : 0.75], t);
         t += PER;
       });
 
-      var END = t + STROKE + 0.35;  // writing finished + a short hold
-      tl.to(pen, { opacity: 0, y: '-=14', duration: 0.3, ease: 'power1.in' }, END - 0.2)
-        .to(tagline, { opacity: 0, y: 10, duration: 0.3, ease: 'power1.in' }, END)
+      var END = t + STROKE + 0.5;   // writing finished + a short hold
+      tl.to(tagline, { opacity: 0, y: 10, duration: 0.3, ease: 'power1.in' }, END)
         .add(function () {
           var f = flyTarget();
           gsap.to(logo, { x: f.x, y: f.y, scale: f.scale, filter: 'drop-shadow(0 0 0 rgba(0,0,0,0))', duration: 0.8, ease: 'power3.inOut' });

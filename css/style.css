@@ -753,11 +753,6 @@ html.intro-active .intro {
 #introTagline .w { display: inline-block; white-space: nowrap; }
 #introTagline .ch { display: inline-block; clip-path: inset(-40% 120% -40% -20%); }
 #introTagline.is-plain .ch { clip-path: none; }
-.intro-pen {
-  position: absolute; left: 0; top: 0; z-index: 3; width: 34px; height: 34px;
-  margin: -28px 0 0 -6px; opacity: 0; pointer-events: none;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35));
-}
 .intro-skip {
   position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 3;
   background: none; border: 1px solid var(--line); color: var(--text-muted);
