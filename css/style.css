@@ -195,6 +195,12 @@ body.hero-in .hero-anim, html.js body.hero-in .hero-title .hero-anim {
   transition: opacity .9s var(--ease), transform .9s var(--ease);
   transition-delay: calc(var(--i, 0) * 110ms);
 }
+/* Phones/tablets: device image waits until the visitor scrolls, then uses the scroll-reveal motion */
+html.js body .hero-visual.hv-wait { opacity: 0; transform: translateY(calc(var(--rise) * 1.6)) scale(.96); transition: none; }
+html.js body .hero-visual.hv-wait.hv-show {
+  opacity: 1; transform: none;
+  transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease);
+}
 body.hero-in .underline-stroke path { stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease) 1.05s; }
 
 /* ---------- About & Collaborator ---------- */

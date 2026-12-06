@@ -24,6 +24,22 @@
     document.querySelectorAll('.hero-anim').forEach(function (el, i) {
       el.style.setProperty('--i', i);
     });
+    // Phones/tablets: the device image sits below the text, so keep it hidden in place
+    // and reveal it with the scroll animation once the visitor starts scrolling
+    var heroVisual = document.getElementById('heroVisual');
+    var stacked = window.matchMedia('(max-width: 991.98px)');
+    if (heroVisual && stacked.matches && !reduceMotion) {
+      heroVisual.classList.add('hv-wait');
+      var showVisual = function () {
+        heroVisual.classList.add('hv-show');
+        window.removeEventListener('scroll', onHeroScroll);
+      };
+      var onHeroScroll = function () {
+        if (window.scrollY > 24 && heroVisual.getBoundingClientRect().top < window.innerHeight * 0.92) showVisual();
+      };
+      window.addEventListener('scroll', onHeroScroll, { passive: true });
+      if (stacked.addEventListener) stacked.addEventListener('change', function (e) { if (!e.matches) showVisual(); });
+    }
     requestAnimationFrame(function () {
       body.classList.add('hero-in');
       var visual = document.getElementById('heroVisual');
