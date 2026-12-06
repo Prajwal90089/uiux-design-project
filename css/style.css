@@ -732,10 +732,10 @@ html.intro-active .intro {
   text-align: center; pointer-events: none;
 }
 .intro-tagline span {
-  display: inline-block;
-  font-family: var(--font-script); color: var(--gold);
-  font-size: clamp(1.9rem, 7vw, 3.4rem); line-height: 1.1; white-space: nowrap;
-  clip-path: inset(-40% 110% -40% -10%); padding: 0 .3em;
+  display: inline-block; max-width: 92vw; padding: 0 .2em 0 .62em;
+  font-family: var(--font-sans); font-weight: 500; color: #f3ece0;
+  font-size: clamp(.8rem, 1.6vw, 1rem); line-height: 1.7; letter-spacing: .42em; text-transform: uppercase;
+  clip-path: inset(-40% 110% -40% -10%);
 }
 .intro-skip {
   position: absolute; right: 1.25rem; bottom: 1.25rem; z-index: 3;
@@ -1368,7 +1368,7 @@ html.cv-open, html.cv-open body { overflow: hidden; }
   .pro-toggle:focus-visible { outline: 2px solid var(--tv-accent); outline-offset: 3px; border-radius: 4px; }
 }
 @media (max-width: 575.98px) {
-  .cv-slogan span { letter-spacing: .28em; padding-left: .48em; }
+  .cv-slogan span, .intro-tagline span { letter-spacing: .28em; padding-left: .48em; }
 }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .pro-more, .pro-more::after, .pro-toggle i { transition: none; }
