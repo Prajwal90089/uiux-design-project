@@ -90,6 +90,7 @@
     }
 
     var tl = gsap.timeline({ paused: true, onComplete: finish });
+    tl.timeScale(0.7); // slow the whole intro evenly (logo, tagline, curtain) without changing its sequence
     tl.to(shape, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' }, 0.2)
       .to(shape, { fillOpacity: 1, duration: 0.35, ease: 'power1.out' }, 1.4)
       .to(logo, { filter: 'drop-shadow(0 0 18px rgba(242,184,75,.45))', duration: 0.35 }, 1.4)
