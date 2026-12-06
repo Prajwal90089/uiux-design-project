@@ -125,7 +125,20 @@
   });
 
 
-  // "Read more" dropdown on each profile card (shown on mobile only)
+  // "Read more" dropdown on each profile card (phones only)
+  var mobile = window.matchMedia('(max-width: 767.98px)');
+  function syncMore(card) {
+    var more = card.querySelector('.pro-more');
+    if (!more) return;
+    var open = card.classList.contains('is-open');
+    more.style.maxHeight = mobile.matches && open ? more.scrollHeight + 'px' : '';
+    if (mobile.matches && !open) more.setAttribute('inert', ''); else more.removeAttribute('inert');
+  }
+  function syncAll() { Array.prototype.forEach.call(tv.querySelectorAll('.pro'), syncMore); }
+  syncAll();
+  if (mobile.addEventListener) mobile.addEventListener('change', syncAll);
+  window.addEventListener('resize', syncAll);
+
   tv.addEventListener('click', function (e) {
     var btn = e.target.closest('.pro-toggle');
     if (!btn) return;
@@ -134,6 +147,7 @@
     card.classList.toggle('is-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.querySelector('span').textContent = open ? 'Show less' : 'Read more';
+    syncMore(card);
   });
 
   document.addEventListener('click', function (e) {
