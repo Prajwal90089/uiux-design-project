@@ -746,8 +746,8 @@ html.intro-active .intro {
 }
 .intro-tagline span {
   display: inline-block; max-width: 92vw; padding: 0 .3em;
-  font-family: var(--font-intro); font-weight: 500; color: var(--gold);
-  font-size: clamp(1.4rem, 5.4vw, 2.6rem); line-height: 1.25; letter-spacing: .03em;
+  font-family: 'Dancing Script', var(--font-intro); font-weight: 600; color: var(--gold);
+  font-size: clamp(1.6rem, 6.2vw, 3rem); line-height: 1.3; letter-spacing: .01em;
   clip-path: inset(-40% 110% -40% -10%);
 }
 .intro-skip {
@@ -801,8 +801,8 @@ html.cv-open, html.cv-open body { overflow: hidden; }
 .cv-slogan { position: relative; margin: 1.6rem 0 0; text-align: center; }
 .cv-slogan span {
   display: inline-block; max-width: 92vw; padding: 0 .3em;
-  font-family: var(--font-intro); font-weight: 500; color: var(--gold);
-  font-size: clamp(1.4rem, 5.4vw, 2.6rem); line-height: 1.25; letter-spacing: .03em;
+  font-family: 'Dancing Script', var(--font-intro); font-weight: 600; color: var(--gold);
+  font-size: clamp(1.6rem, 6.2vw, 3rem); line-height: 1.3; letter-spacing: .01em;
   clip-path: inset(-40% 110% -40% -10%);
 }
 .cv-figma {
