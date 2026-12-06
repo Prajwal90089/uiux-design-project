@@ -187,7 +187,7 @@ html.intro-active #navLogo { opacity: 0; }
   fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round;
   stroke-dasharray: 220; stroke-dashoffset: 220;
 }
-.hero-lead { color: var(--text-muted); font-size: clamp(.95rem, 2vh, 1.08rem); max-width: 520px; margin-bottom: clamp(1.1rem, 3.4vh, 2rem); }
+.hero-lead { color: var(--text-muted); font-size: clamp(.95rem, 2vh, 1.08rem); max-width: 520px; margin-bottom: clamp(1.1rem, 3.4vh, 2rem); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 
 .hero-visual { position: relative; perspective: 1000px; }
 .hero-visual img { position: relative; display: block; margin: 0 auto; max-width: min(520px, 100%); max-height: 70vh; width: auto; height: auto; transition: transform .6s var(--ease); filter: drop-shadow(0 40px 60px rgba(0,0,0,.35)); }
