@@ -207,12 +207,29 @@
 
     // Wait (briefly) for the tagline font so the text doesn't swap mid-reveal
     var started = false;
+    /* Browsers block sound until the visitor interacts with the page. When that is the case,
+       wait for one tap first, so the pencil scratches can actually be heard. */
+    function showGate() {
+      var gate = document.getElementById('introGate');
+      if (!gate) { tl.play(); return; }
+      gate.hidden = false;
+      gate.addEventListener('click', function go(e) {
+        e.stopPropagation(); // don't treat this tap as "skip the intro"
+        gate.removeEventListener('click', go);
+        audio.ctx.resume().then(function () {
+          gate.hidden = true;
+          if (audio.ctx.state !== 'running') audio = null;
+          tl.play();
+        }, function () { gate.hidden = true; audio = null; tl.play(); });
+      });
+    }
     function start() {
       if (started) return;
       started = true;
       initAudio();
       build();
-      tl.play();
+      if (!audio || audio.ctx.state === 'running') { tl.play(); return; }
+      showGate();
     }
     if (document.fonts && document.fonts.load) {
       document.fonts.load('600 40px "Dancing Script"').then(start, start);
