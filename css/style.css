@@ -749,7 +749,7 @@ html.intro-active .intro {
   font-family: 'Dancing Script', var(--font-intro); font-weight: 600; color: var(--gold);
   font-size: clamp(1.6rem, 6.2vw, 3rem); line-height: 1.3; letter-spacing: .01em;
 }
-/* Handwriting: each letter is uncovered left to right while the pencil moves along */
+/* Handwriting: each letter is uncovered left to right in turn */
 #introTagline .ln { display: block; }
 #introTagline .w { display: inline-block; white-space: nowrap; }
 #introTagline .ch { display: inline-block; clip-path: inset(-40% 120% -40% -20%); }
@@ -761,17 +761,6 @@ html.intro-active .intro {
   transition: color var(--dur-hover), border-color var(--dur-hover);
 }
 .intro-skip:hover { color: var(--text); border-color: var(--text); }
-/* One-tap prompt, shown only when the browser blocks sound until the visitor interacts */
-.intro-gate {
-  position: absolute; left: 50%; top: 20vh; z-index: 4; translate: -50% 0;
-  display: inline-flex; align-items: center; gap: .5rem; pointer-events: auto;
-  background: rgba(255, 243, 226, .06); border: 1px solid rgba(242, 184, 75, .5); color: var(--gold);
-  border-radius: 999px; padding: .5rem 1.1rem; font-size: .85rem; cursor: pointer;
-  transition: background var(--dur-hover), color var(--dur-hover);
-}
-.intro-gate[hidden] { display: none; }
-.intro-gate:hover { background: var(--gold); color: var(--ink); }
-.intro-gate:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 /* ---------- Project card: Figma link ---------- */
 .project-foot { gap: 1rem; }
