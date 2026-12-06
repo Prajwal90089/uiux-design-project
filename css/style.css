@@ -780,8 +780,8 @@ html.cv-open, html.cv-open body { overflow: hidden; }
 .cv-curtain {
   position: absolute; inset: 0;
   background:
-    radial-gradient(60% 50% at 50% 45%, rgba(242, 184, 75, .10), transparent 70%),
-    var(--maroon);
+    radial-gradient(60% 50% at 50% 45%, rgba(255, 255, 255, .05), transparent 70%),
+    #121316;
 }
 .cv-logo { position: relative; width: clamp(76px, 10vw, 112px); height: auto; overflow: visible; margin-top: -6vh; }
 .cv-logo-shape { fill: var(--cream-logo); fill-opacity: 0; stroke: var(--cream-logo); stroke-width: 6; stroke-linejoin: miter; }
@@ -1239,7 +1239,6 @@ html.cv-open, html.cv-open body { overflow: hidden; }
   --tv-line: #e4e4e0; --tv-accent: #6e0a12; --tv-chip: #f1f1ee;
 }
 /* Intro: charcoal stage, clean sans type */
-.tv .cv-curtain { background: radial-gradient(60% 50% at 50% 45%, rgba(255, 255, 255, .05), transparent 70%), #121316; }
 .tv .cv-logo-shape { fill: #f2f2ee; stroke: #f2f2ee; }
 .tv-slogan span {
   font-family: var(--font-sans); font-weight: 500; color: #d9d9d4; line-height: 1.7;

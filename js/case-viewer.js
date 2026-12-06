@@ -489,7 +489,8 @@
     var a = e.target.closest('[data-open-case]');
     if (!a) return;
     e.preventDefault();
-    open(a.dataset.openCase, a.dataset.tab, a, { x: e.clientX || window.innerWidth / 2, y: e.clientY || window.innerHeight / 2 });
+    // Always land on the Figma template first; the Case study tab is one tap away
+    open(a.dataset.openCase, 'template', a, { x: e.clientX || window.innerWidth / 2, y: e.clientY || window.innerHeight / 2 });
   });
 
   // Deep link: #case-biryani opens that case study once the site intro has finished
