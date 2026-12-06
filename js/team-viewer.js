@@ -125,6 +125,17 @@
   });
 
 
+  // "Read more" dropdown on each profile card (shown on mobile only)
+  tv.addEventListener('click', function (e) {
+    var btn = e.target.closest('.pro-toggle');
+    if (!btn) return;
+    var card = btn.closest('.pro');
+    var open = !card.classList.contains('is-open');
+    card.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.querySelector('span').textContent = open ? 'Show less' : 'Read more';
+  });
+
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-open-team]');
     if (!t) return;

@@ -1344,6 +1344,41 @@ html.cv-open, html.cv-open body { overflow: hidden; }
   .pro-btn { flex: 1; justify-content: center; padding: .6rem .7rem; }
 }
 
+/* Read-more dropdown: desktop shows everything, mobile collapses Experience + Contact */
+.pro-more { display: contents; }
+.pro-more-inner { display: contents; }
+.pro-toggle { display: none; }
+@media (max-width: 767.98px) {
+  .pro { gap: 1.1rem; }
+  .pro:hover { transform: none; }
+
+  /* Skills: more visible on phones */
+  .pro-sec:has(.pro-skills) { border-top: 0; padding: 1rem; margin: 0 -.25rem; border-radius: 12px; background: #fbf5f5; border: 1px solid #f0e2e3; }
+  .pro-sec:has(.pro-skills) h4 { color: var(--tv-accent); margin-bottom: .7rem; }
+  .pro-skills { gap: .5rem; }
+  .pro-skills li { padding: .42rem .8rem; border-radius: 999px; background: #fff; border-color: #e6cfd1; font-size: .86rem; font-weight: 600; color: var(--tv-ink); }
+
+  /* Collapsible "Read more" */
+  .pro-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease, ease); }
+  .pro.is-open .pro-more { grid-template-rows: 1fr; }
+  .pro-more-inner { display: flex; flex-direction: column; gap: 1.1rem; min-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .3s ease, transform .35s ease, visibility 0s linear .45s; }
+  .pro.is-open .pro-more-inner { opacity: 1; visibility: visible; transform: none; transition: opacity .3s ease .08s, transform .35s ease .08s, visibility 0s; }
+  .pro:not(.is-open) .pro-more { margin-top: -1.1rem; }
+
+  .pro-toggle {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem; width: 100%;
+    padding: .7rem 1rem; border-radius: 10px; border: 1px dashed #d3d3ce; background: var(--tv-chip);
+    color: var(--tv-ink); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+  }
+  .pro-toggle i { font-size: .85rem; transition: transform .35s ease; }
+  .pro.is-open .pro-toggle { border-style: solid; background: #fff; }
+  .pro.is-open .pro-toggle i { transform: rotate(180deg); }
+  .pro-toggle:focus-visible { outline: 2px solid var(--tv-accent); outline-offset: 2px; }
+}
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .pro-more, .pro-more-inner, .pro-toggle i { transition: none; }
+}
+
 @media (max-width: 991.98px) {
   .dm { margin-top: 1rem; }
 }
