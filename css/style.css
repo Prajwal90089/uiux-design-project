@@ -787,9 +787,9 @@ html.cv-open, html.cv-open body { overflow: hidden; }
 .cv-logo-shape { fill: var(--cream-logo); fill-opacity: 0; stroke: var(--cream-logo); stroke-width: 6; stroke-linejoin: miter; }
 .cv-slogan { position: relative; margin: 1.6rem 0 0; text-align: center; }
 .cv-slogan span {
-  display: inline-block; padding: 0 .3em;
-  font-family: var(--font-script); color: var(--gold);
-  font-size: clamp(1.8rem, 6.4vw, 3.2rem); line-height: 1.1; white-space: nowrap;
+  display: inline-block; max-width: 92vw; padding: 0 .2em 0 .62em;
+  font-family: var(--font-sans); font-weight: 500; color: #f3ece0;
+  font-size: clamp(.8rem, 1.6vw, 1rem); line-height: 1.7; letter-spacing: .42em; text-transform: uppercase;
   clip-path: inset(-40% 110% -40% -10%);
 }
 .cv-figma {
@@ -805,7 +805,7 @@ html.cv-open, html.cv-open body { overflow: hidden; }
 .cv-figma-mark path { transform-box: fill-box; transform-origin: center; }
 .cv-figma-text { display: flex; flex-direction: column; line-height: 1.2; text-align: left; }
 .cv-figma-text small { font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
-.cv-figma-text strong { font-family: var(--font-serif); font-weight: 500; font-size: 1.05rem; color: var(--text); }
+.cv-figma-text strong { font-family: var(--font-sans); font-weight: 500; font-size: .95rem; color: var(--text); }
 .cv-hint {
   position: absolute; right: 1.25rem; bottom: 1.25rem; margin: 0;
   font-size: .75rem; color: var(--text-muted); opacity: .7;
@@ -1242,7 +1242,7 @@ html.cv-open, html.cv-open body { overflow: hidden; }
 .tv .cv-curtain { background: radial-gradient(60% 50% at 50% 45%, rgba(255, 255, 255, .05), transparent 70%), #121316; }
 .tv .cv-logo-shape { fill: #f2f2ee; stroke: #f2f2ee; }
 .tv-slogan span {
-  font-family: var(--font-sans); font-weight: 500; color: #d9d9d4;
+  color: #d9d9d4;
   font-size: clamp(.8rem, 1.6vw, 1rem); letter-spacing: .42em; text-transform: uppercase;
   padding: 0 .2em 0 .62em;
 }
@@ -1366,6 +1366,9 @@ html.cv-open, html.cv-open body { overflow: hidden; }
   .pro-toggle i { font-size: .8rem; transition: transform .35s ease; }
   .pro.is-open .pro-toggle i { transform: rotate(180deg); }
   .pro-toggle:focus-visible { outline: 2px solid var(--tv-accent); outline-offset: 3px; border-radius: 4px; }
+}
+@media (max-width: 575.98px) {
+  .cv-slogan span { letter-spacing: .28em; padding-left: .48em; }
 }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .pro-more, .pro-more::after, .pro-toggle i { transition: none; }
