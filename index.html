@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Lora:ital,wght@0,400;0,500;0,600;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
   <link href="vendor/bootstrap/bootstrap.min.css" rel="stylesheet">
   <link href="vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/style.css?v=15" rel="stylesheet">
+  <link href="css/style.css?v=16" rel="stylesheet">
 
   <!-- Decide before first paint whether the intro plays (on every load, except with reduced motion) -->
   <script>
@@ -601,190 +601,122 @@
   </div>
 </div>
 
-<!-- ============ TEAM VIEWER: intro (logo → "Team Introductory" → team badge) → team page / LinkedIn-style profiles ============ -->
+<!-- ============ TEAM VIEWER: intro (logo → "Team Introductory") → professional team page ============ -->
 <div class="cv tv" id="teamViewer" role="dialog" aria-modal="true" aria-labelledby="tvTitle" hidden>
   <div class="cv-intro" aria-hidden="true">
     <div class="cv-curtain"></div>
     <svg class="cv-logo" viewBox="-6 -6 364 514" xmlns="http://www.w3.org/2000/svg">
       <polygon class="cv-logo-shape" points="0,415 0,120 217,0 352,78 352,146 207,231 352,311 352,378 141,502 141,421 279,345 141,268 141,196 284,111 217,74 69,155 69,456"/>
     </svg>
-    <p class="cv-slogan"><span>Team Introductory</span></p>
+    <p class="cv-slogan tv-slogan"><span>Team Introductory</span></p>
     <div class="cv-figma tv-badge">
-      <span class="tv-badge-faces"><img src="assets/img/bhoomika.webp" alt="" width="36" height="36"><img src="assets/img/prajwal-avatar.webp" alt="" width="36" height="36"></span>
-      <span class="cv-figma-text"><small>Meet the team</small><strong>Bhoomika &amp; Prajwal</strong></span>
+      <span class="tv-badge-faces"><img src="assets/img/bhoomika.webp" alt="" width="32" height="32"><img src="assets/img/prajwal-avatar.webp" alt="" width="32" height="32"></span>
+      <span class="cv-figma-text"><small>Meet the team</small><strong>Bhoomika Shivappa · Prajwal A</strong></span>
     </div>
     <p class="cv-hint">Click to skip</p>
   </div>
 
   <div class="cv-shell">
-    <header class="cv-bar">
+    <header class="cv-bar tv-bar">
       <div class="cv-brand">
-        <img src="assets/logo/logo-cream.svg" alt="" width="18" height="26">
-        <div><small>The team · 02 people</small><strong id="tvTitle">Design meets engineering</strong></div>
+        <img src="assets/logo/logo-red.svg" alt="" width="18" height="26">
+        <div><small>Team</small><strong id="tvTitle">Bhoomika Shivappa &amp; Prajwal A</strong></div>
       </div>
-      <div class="cv-tabs" role="tablist" aria-label="Team views">
-        <span class="cv-tab-pill" aria-hidden="true"></span>
-        <button type="button" role="tab" id="tvTabTeam" aria-controls="tvTeam" aria-selected="true" data-tab="team"><i class="bi bi-people" aria-hidden="true"></i>Team</button>
-        <button type="button" role="tab" id="tvTabLinked" aria-controls="tvLinked" aria-selected="false" tabindex="-1" data-tab="linked"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</button>
-      </div>
+      <span></span>
       <button type="button" class="cv-close" aria-label="Close team page"><i class="bi bi-x-lg"></i></button>
     </header>
 
     <div class="cv-scroll">
-      <!-- Team: laid out like the Selected work section -->
-      <section class="cv-panel tv-team" id="tvTeam" role="tabpanel" aria-labelledby="tvTabTeam">
-        <div class="container">
-          <div class="tv-head">
-            <div>
-              <p class="eyebrow eyebrow-line tv-in">Meet the team</p>
-              <h2 class="section-title tv-in">Two people. One <em class="accent-word-gold">experience.</em></h2>
-              <p class="section-sub tv-in">A designer and an engineer, taking projects from research to launch.</p>
-            </div>
-            <p class="projects-count tv-in"><span>02</span> people</p>
-          </div>
+      <section class="cv-panel tv-team" id="tvTeam" aria-labelledby="tvTitle">
+        <div class="tv-wrap">
+          <header class="tv-head tv-in">
+            <p class="tv-kicker">Our team</p>
+            <h2>The people behind the work</h2>
+            <p class="tv-lede">A UI/UX designer and a software engineer who take digital products from research and design to code, launch and search visibility.</p>
+            <dl class="tv-stats">
+              <div><dt>2</dt><dd>Team members</dd></div>
+              <div><dt>4</dt><dd>Case studies</dd></div>
+              <div><dt>Design → Code</dt><dd>One team, end to end</dd></div>
+            </dl>
+          </header>
 
           <div class="tv-grid">
-            <article class="member tv-in" style="--tint:#b8453a">
-              <div class="member-cover">
-                <span class="member-tag"><svg class="figma-ic" aria-hidden="true"><use href="#figma-logo"/></svg>Design</span>
-                <div class="member-photo"><img src="assets/img/bhoomika.webp" alt="Portrait of Bhoomika Shivappa" width="608" height="608" loading="lazy"></div>
-              </div>
-              <div class="member-body">
-                <div class="project-meta"><span class="project-num">01</span><ul class="chip-list"><li>UI/UX</li><li>Figma</li><li>React JS</li></ul></div>
-                <h3>Bhoomika Shivappa</h3>
-                <p class="member-role">UI/UX Designer &amp; Freelancer · Bengaluru</p>
-                <p>Turns ideas into clear, attractive interfaces through user research, wireframes and Figma prototypes, and hands them over as HTML, CSS, Bootstrap and React JS.</p>
-                <ul class="member-contact">
-                  <li><i class="bi bi-envelope"></i><a href="mailto:bhoomikashivappa08@gmail.com">bhoomikashivappa08@gmail.com</a></li>
-                  <li><i class="bi bi-telephone"></i><a href="tel:+917349439508">+91 73494 39508</a></li>
-                  <li><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/bhoomika-s-bbab45291/" target="_blank" rel="noopener">linkedin.com/in/bhoomika-s-bbab45291</a></li>
-                </ul>
-                <div class="project-foot">
-                  <button type="button" class="text-link" data-tv-profile="bhoomika">View LinkedIn profile</button>
-                  <a class="arrow-btn" href="https://www.linkedin.com/in/bhoomika-s-bbab45291/" target="_blank" rel="noopener" aria-label="Open Bhoomika’s LinkedIn"><i class="bi bi-arrow-up-right"></i></a>
-                </div>
-              </div>
-            </article>
-
-            <article class="member tv-in" style="--tint:#1f4a6e">
-              <div class="member-cover">
-                <span class="member-tag"><i class="bi bi-code-slash"></i>Engineering</span>
-                <div class="member-photo"><img src="assets/img/prajwal-avatar.webp" alt="Illustrated avatar of Prajwal A" width="640" height="640" loading="lazy"></div>
-              </div>
-              <div class="member-body">
-                <div class="project-meta"><span class="project-num">02</span><ul class="chip-list"><li>Data</li><li>AI full-stack</li><li>SEO</li></ul></div>
-                <h3>Prajwal A</h3>
-                <p class="member-role">Software Engineer · PES Shimoga</p>
-                <p>Works across data engineering, AI-powered full-stack development and SEO. Turns Figma designs into fast, working websites, builds the integrations behind them and makes them easy to find on Google.</p>
-                <ul class="member-contact">
-                  <li><i class="bi bi-envelope"></i><a href="mailto:careers.prajwal@gmail.com">careers.prajwal@gmail.com</a></li>
-                  <li><i class="bi bi-telephone"></i><a href="tel:+917892146108">+91 78921 46108</a></li>
-                  <li><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/prajwal-a-886324350" target="_blank" rel="noopener">linkedin.com/in/prajwal-a-886324350</a></li>
-                </ul>
-                <div class="project-foot">
-                  <button type="button" class="text-link" data-tv-profile="prajwal">View LinkedIn profile</button>
-                  <a class="arrow-btn" href="https://www.linkedin.com/in/prajwal-a-886324350" target="_blank" rel="noopener" aria-label="Open Prajwal’s LinkedIn"><i class="bi bi-arrow-up-right"></i></a>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <ol class="flow tv-flow tv-in is-visible" aria-label="How we work together">
-            <li>Research</li><li>Design</li><li>Build</li><li>Launch &amp; SEO</li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- LinkedIn-style profiles: skills, work and connect buttons -->
-      <section class="cv-panel tv-linked" id="tvLinked" role="tabpanel" aria-labelledby="tvTabLinked" hidden>
-        <div class="li-wrap">
-          <div class="li-top tv-in"><i class="bi bi-linkedin"></i><span>Team profiles</span><small>Connect with us on LinkedIn</small></div>
-          <div class="li-grid">
-
-            <article class="li-profile" id="li-bhoomika">
-              <div class="li-card li-main tv-in">
-                <div class="li-banner" style="--b1:#6e0a12;--b2:#e3604f"></div>
-                <div class="li-avatar"><img src="assets/img/bhoomika.webp" alt="Bhoomika Shivappa" width="608" height="608" loading="lazy"></div>
-                <div class="li-id">
+            <article class="pro tv-in" id="pro-bhoomika">
+              <div class="pro-top">
+                <img class="pro-photo" src="assets/img/bhoomika.webp" alt="Bhoomika Shivappa" width="608" height="608" loading="lazy">
+                <div class="pro-id">
                   <h3>Bhoomika Shivappa</h3>
-                  <p class="li-headline">UI/UX Designer &amp; Freelancer · Figma · HTML, CSS, Bootstrap, React JS</p>
-                  <p class="li-loc">Bengaluru, Karnataka, India · <span class="li-open">Open to freelance &amp; internships</span></p>
-                </div>
-                <div class="li-actions">
-                  <a class="li-btn li-primary" href="https://www.linkedin.com/in/bhoomika-s-bbab45291/" target="_blank" rel="noopener"><i class="bi bi-person-plus-fill"></i>Connect</a>
-                  <a class="li-btn" href="mailto:bhoomikashivappa08@gmail.com"><i class="bi bi-envelope"></i>Email</a>
-                  <a class="li-btn" href="tel:+917349439508"><i class="bi bi-telephone"></i>Call</a>
+                  <p class="pro-role">UI/UX Designer &amp; Freelancer</p>
+                  <p class="pro-meta"><span><i class="bi bi-geo-alt"></i>Bengaluru, India</span><span class="pro-status"><i class="bi bi-circle-fill"></i>Open to freelance &amp; internships</span></p>
                 </div>
               </div>
-              <div class="li-card tv-in"><h4>About</h4><p>UI/UX designer with a Computer Science background. I enjoy understanding what users need and turning ideas into simple, attractive designs, from research and wireframes to polished Figma prototypes and working front ends.</p></div>
-              <div class="li-card tv-in"><h4>Skills</h4>
-                <ul class="li-skills">
-                  <li><b>Figma</b><span>Research, wireframes, prototypes</span></li>
-                  <li><b>UI/UX design</b><span>Web and mobile apps</span></li>
-                  <li><b>User research &amp; heuristic evaluation</b><span>UX audits and user flows</span></li>
-                  <li><b>Claude + Figma MCP</b><span>AI-assisted design workflow</span></li>
-                  <li><b>HTML, CSS, Bootstrap</b><span>Responsive front ends</span></li>
-                  <li><b>React JS</b><span>Component-based interfaces</span></li>
+              <p class="pro-bio">UI/UX designer with a Computer Science background. Turns user needs into clear, usable interfaces, from research and wireframes to Figma prototypes and working front ends.</p>
+              <div class="pro-sec"><h4>Skills</h4>
+                <ul class="pro-skills"><li>Figma</li><li>UI/UX design</li><li>User research</li><li>Heuristic evaluation</li><li>Prototyping</li><li>Claude + Figma MCP</li><li>HTML &amp; CSS</li><li>Bootstrap</li><li>React JS</li></ul>
+              </div>
+              <div class="pro-sec"><h4>Experience</h4>
+                <ul class="pro-exp">
+                  <li><span class="pro-exp-ic"><i class="bi bi-vector-pen"></i></span><div><b>UI/UX Designer</b><span>Freelance · Bengaluru</span><small>Mobile apps, websites, e-commerce UI and UX audits</small></div></li>
+                  <li><span class="pro-exp-ic"><i class="bi bi-grid-1x2"></i></span><div><b>Selected projects</b><span>Starbucks · Biryani Aura · AMG Coffee · Dot &amp; Key</span><small>Case studies and Figma templates on this site</small></div></li>
                 </ul>
               </div>
-              <div class="li-card tv-in"><h4>Work</h4>
-                <ul class="li-work">
-                  <li><span class="li-logo"><i class="bi bi-vector-pen"></i></span><div><b>UI/UX Designer</b><span>Freelance · Bengaluru</span><small>Mobile apps, websites, e-commerce UI and UX audits</small></div></li>
-                  <li><span class="li-logo li-logo-figma"><svg class="figma-ic" aria-hidden="true"><use href="#figma-logo"/></svg></span><div><b>Selected projects</b><span>Starbucks · Biryani Aura · AMG Coffee · Dot &amp; Key</span><small>Case studies and Figma templates on this site</small></div></li>
-                  <li><span class="li-logo"><i class="bi bi-people"></i></span><div><b>Collaborative portfolio</b><span>With Prajwal A</span><small>Design lead for this website</small></div></li>
-                </ul>
-              </div>
-              <div class="li-card tv-in"><h4>Contact info</h4>
-                <ul class="li-contact">
-                  <li><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/bhoomika-s-bbab45291/" target="_blank" rel="noopener">linkedin.com/in/bhoomika-s-bbab45291</a></li>
+              <div class="pro-sec"><h4>Contact</h4>
+                <ul class="pro-contact">
                   <li><i class="bi bi-envelope"></i><a href="mailto:bhoomikashivappa08@gmail.com">bhoomikashivappa08@gmail.com</a></li>
                   <li><i class="bi bi-telephone"></i><a href="tel:+917349439508">+91 73494 39508</a></li>
+                  <li><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/bhoomika-s-bbab45291/" target="_blank" rel="noopener">linkedin.com/in/bhoomika-s-bbab45291</a></li>
                 </ul>
+              </div>
+              <div class="pro-actions">
+                <a class="pro-btn pro-primary" href="https://www.linkedin.com/in/bhoomika-s-bbab45291/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i>Connect</a>
+                <a class="pro-btn" href="mailto:bhoomikashivappa08@gmail.com"><i class="bi bi-envelope"></i>Email</a>
+                <a class="pro-btn" href="tel:+917349439508"><i class="bi bi-telephone"></i>Call</a>
               </div>
             </article>
 
-            <article class="li-profile" id="li-prajwal">
-              <div class="li-card li-main tv-in">
-                <div class="li-banner" style="--b1:#13294b;--b2:#2f7fbf"></div>
-                <div class="li-avatar"><img src="assets/img/prajwal-avatar.webp" alt="Prajwal A" width="640" height="640" loading="lazy"></div>
-                <div class="li-id">
+            <article class="pro tv-in" id="pro-prajwal">
+              <div class="pro-top">
+                <img class="pro-photo" src="assets/img/prajwal-avatar.webp" alt="Prajwal A" width="640" height="640" loading="lazy">
+                <div class="pro-id">
                   <h3>Prajwal A</h3>
-                  <p class="li-headline">Software Engineer at PES Shimoga · Data Engineering · AI Full-Stack · SEO</p>
-                  <p class="li-loc">Shimoga, Karnataka, India · <span class="li-open">Open to collaborations</span></p>
-                </div>
-                <div class="li-actions">
-                  <a class="li-btn li-primary" href="https://www.linkedin.com/in/prajwal-a-886324350" target="_blank" rel="noopener"><i class="bi bi-person-plus-fill"></i>Connect</a>
-                  <a class="li-btn" href="mailto:careers.prajwal@gmail.com"><i class="bi bi-envelope"></i>Email</a>
-                  <a class="li-btn" href="tel:+917892146108"><i class="bi bi-telephone"></i>Call</a>
+                  <p class="pro-role">Software Engineer · PES Shimoga</p>
+                  <p class="pro-meta"><span><i class="bi bi-geo-alt"></i>Shimoga, India</span><span class="pro-status"><i class="bi bi-circle-fill"></i>Open to collaborations</span></p>
                 </div>
               </div>
-              <div class="li-card tv-in"><h4>About</h4><p>Software engineer working across data engineering, AI-powered full-stack development and SEO. I turn designs into fast, accessible websites, build the forms and integrations behind them, and make sure they can be found on Google.</p></div>
-              <div class="li-card tv-in"><h4>Skills</h4>
-                <ul class="li-skills">
-                  <li><b>Data engineering</b><span>Pipelines and analytics</span></li>
-                  <li><b>AI full-stack development</b><span>Web apps with AI features</span></li>
-                  <li><b>SEO</b><span>Technical SEO and structured data</span></li>
-                  <li><b>Front-end engineering</b><span>HTML, CSS, JavaScript, GSAP motion</span></li>
-                  <li><b>Performance &amp; accessibility</b><span>Fast, inclusive websites</span></li>
+              <p class="pro-bio">Software engineer working across data engineering, AI-powered full-stack development and SEO. Builds fast, accessible websites, the integrations behind them, and makes them easy to find.</p>
+              <div class="pro-sec"><h4>Skills</h4>
+                <ul class="pro-skills"><li>Data engineering</li><li>AI full-stack</li><li>SEO</li><li>JavaScript</li><li>HTML &amp; CSS</li><li>GSAP motion</li><li>Performance</li><li>Accessibility</li></ul>
+              </div>
+              <div class="pro-sec"><h4>Experience</h4>
+                <ul class="pro-exp">
+                  <li><span class="pro-exp-ic"><i class="bi bi-cpu"></i></span><div><b>Software Engineer</b><span>PES Shimoga</span><small>Data engineering, AI full-stack and SEO</small></div></li>
+                  <li><span class="pro-exp-ic"><i class="bi bi-code-slash"></i></span><div><b>Developer</b><span>Portfolio website with Bhoomika Shivappa</span><small>Engineering, motion, performance and SEO</small></div></li>
                 </ul>
               </div>
-              <div class="li-card tv-in"><h4>Work</h4>
-                <ul class="li-work">
-                  <li><span class="li-logo"><i class="bi bi-cpu"></i></span><div><b>Software Engineer</b><span>PES Shimoga</span><small>Data engineering, AI full-stack and SEO</small></div></li>
-                  <li><span class="li-logo"><i class="bi bi-code-slash"></i></span><div><b>Developer</b><span>Collaborative portfolio with Bhoomika Shivappa</span><small>Engineering, motion, performance and SEO for this website</small></div></li>
-                </ul>
-              </div>
-              <div class="li-card tv-in"><h4>Contact info</h4>
-                <ul class="li-contact">
-                  <li><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/prajwal-a-886324350" target="_blank" rel="noopener">linkedin.com/in/prajwal-a-886324350</a></li>
+              <div class="pro-sec"><h4>Contact</h4>
+                <ul class="pro-contact">
                   <li><i class="bi bi-envelope"></i><a href="mailto:careers.prajwal@gmail.com">careers.prajwal@gmail.com</a></li>
                   <li><i class="bi bi-telephone"></i><a href="tel:+917892146108">+91 78921 46108</a></li>
+                  <li><i class="bi bi-linkedin"></i><a href="https://www.linkedin.com/in/prajwal-a-886324350" target="_blank" rel="noopener">linkedin.com/in/prajwal-a-886324350</a></li>
                 </ul>
               </div>
+              <div class="pro-actions">
+                <a class="pro-btn pro-primary" href="https://www.linkedin.com/in/prajwal-a-886324350" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i>Connect</a>
+                <a class="pro-btn" href="mailto:careers.prajwal@gmail.com"><i class="bi bi-envelope"></i>Email</a>
+                <a class="pro-btn" href="tel:+917892146108"><i class="bi bi-telephone"></i>Call</a>
+              </div>
             </article>
-
           </div>
-          <p class="li-note tv-in">Profile summaries on this site. Connect opens each person’s LinkedIn profile.</p>
+
+          <section class="tv-process tv-in" aria-label="How we work">
+            <h4>How we work</h4>
+            <ol>
+              <li><span>01</span><b>Research</b><small>Bhoomika</small></li>
+              <li><span>02</span><b>Design</b><small>Bhoomika</small></li>
+              <li><span>03</span><b>Build</b><small>Prajwal</small></li>
+              <li><span>04</span><b>Launch &amp; SEO</b><small>Prajwal</small></li>
+            </ol>
+          </section>
         </div>
       </section>
     </div>
@@ -798,6 +730,6 @@
 <script src="js/cases.js?v=12" defer></script>
 <script src="js/main.js?v=12" defer></script>
 <script src="js/case-viewer.js?v=12" defer></script>
-<script src="js/team-viewer.js?v=15" defer></script>
+<script src="js/team-viewer.js?v=16" defer></script>
 </body>
 </html>
